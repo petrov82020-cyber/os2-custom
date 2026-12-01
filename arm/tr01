@@ -2,50 +2,6 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Переводы Библии на арамейские языки — файл</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<style>
-  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f5f5f5; color: #222; }
-  .toolbar { display: flex; gap: .5rem; padding: .75rem 1rem; background: #2d3748; color: #fff; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
-  .toolbar h1 { font-size: 1rem; margin: 0; flex: 1; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  button { background: #4a5568; color: #fff; border: none; padding: .5rem 1rem; border-radius: 4px; cursor: pointer; font-size: .9rem; transition: background .15s; }
-  button:hover { background: #718096; }
-  button.active { background: #38a169; }
-  .container { max-width: 1100px; margin: 1rem auto; padding: 0 1rem; }
-  pre { margin: 0; background: #fff; border-radius: 6px; overflow: auto; max-height: 80vh; border: 1px solid #ddd; }
-  pre code { display: block; padding: 1rem; font-size: .85rem; }
-  iframe { width: 100%; height: 80vh; border: 1px solid #ddd; border-radius: 6px; background: #fff; display: block; }
-  .hidden { display: none; }
-  .toast { position: fixed; bottom: 1rem; right: 1rem; background: #2d3748; color: #fff; padding: .75rem 1rem; border-radius: 4px; opacity: 0; transition: opacity .3s; pointer-events: none; }
-  .toast.show { opacity: 1; }
-</style>
-</head>
-<body>
-
-<div class="toolbar">
-  <h1>Переводы Библии на арамейские языки</h1>
-  <button id="btnPreview" type="button">Предпросмотр</button>
-  <button id="btnCopy" type="button">Копировать</button>
-  <button id="btnDownload" type="button">Скачать</button>
-</div>
-
-<div class="container">
-  <div id="viewCode">
-    <pre><code id="code" class="language-html"></code></pre>
-  </div>
-  <div id="viewPreview" class="hidden">
-    <iframe id="preview" title="Предпросмотр"></iframe>
-  </div>
-</div>
-
-<div class="toast" id="toast">Готово</div>
-
-<script type="text/plain" id="source">
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
 <title>Переводы Библии на арамейские языки</title>
 <style>
   body { font-family: Georgia, "Times New Roman", serif; line-height: 1.55; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
@@ -55,8 +11,6 @@
 </style>
 </head>
 <body>
-
-<h2>Переводы Библии на арамейские языки</h2>
 
 <h2>Таргумы на Иова, Притчи, Псалтирь и Паралипоменон</h2>
 
@@ -117,76 +71,6 @@
 <p><strong>8. Устаревшая библиографическая база.</strong> Ссылки на издания XVII–XIX вв. и отсутствие современной критики текста, каталогизации таргумов и исследований Пешито ограничивают ценность выводов. Для учебного или справочного текста нужна хотя бы оговорка о состоянии вопроса.</p>
 
 <p><strong>9. Общая оценка.</strong> Материал полезен как историографический обзор и как источник традиционных конфессиональных оценок, но его методологическая слабость — в совмещении описания с апологетикой и в отсутствии явных критериев. Корректнее было бы разделить: что известно о рукописях и изданиях, что реконструируется, что является богословской оценкой.</p>
-
-</body>
-</html>
-</script>
-
-<script>
-(function () {
-  var sourceEl = document.getElementById('source');
-  var source = sourceEl.textContent.replace(/^\n/, '').replace(/\n$/, '');
-  var codeEl = document.getElementById('code');
-  codeEl.textContent = source;
-
-  if (window.hljs) {
-    try { hljs.highlightElement(codeEl); } catch (e) { /* noop */ }
-  }
-
-  var preview = document.getElementById('preview');
-  preview.srcdoc = source;
-
-  var previewMode = false;
-  var btnPreview = document.getElementById('btnPreview');
-  btnPreview.addEventListener('click', function () {
-    previewMode = !previewMode;
-    document.getElementById('viewCode').classList.toggle('hidden', previewMode);
-    document.getElementById('viewPreview').classList.toggle('hidden', !previewMode);
-    btnPreview.classList.toggle('active', previewMode);
-    btnPreview.textContent = previewMode ? 'Показать код' : 'Предпросмотр';
-  });
-
-  function showToast(msg) {
-    var t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () { t.classList.remove('show'); }, 1600);
-  }
-
-  document.getElementById('btnCopy').addEventListener('click', function () {
-    function done() { showToast('Скопировано'); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(source).then(done, function () { fallbackCopy(); done(); });
-    } else {
-      fallbackCopy(); done();
-    }
-    function fallbackCopy() {
-      var ta = document.createElement('textarea');
-      ta.value = source;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-  });
-
-  document.getElementById('btnDownload').addEventListener('click', function () {
-    var blob = new Blob([source], { type: 'text/html;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'arameyskie-perevody.html';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    showToast('Файл скачан');
-  });
-})();
-</script>
 
 </body>
 </html>
