@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Арамейский язык — Парадигма сильного глагола (Qal)</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 1020px;
+         margin: 2em auto; padding: 0 1.2em; line-height: 1.7;
+         color: #000; font-size: 18px; background: #fff; }
+  h1 { font-size: 1.5em; line-height: 1.45; color: #000; }
+  h2 { font-size: 1.25em; margin-top: 2em; padding-bottom: 0.25em;
+       border-bottom: 2px solid #000; color: #000; }
+  h3 { font-size: 1.1em; margin-top: 1.6em; color: #000; }
+  .he { font-size: 1.8em; direction: rtl; unicode-bidi: isolate;
+        font-family: 'Times New Roman', 'David', 'FrankRuehl', serif;
+        white-space: nowrap; color: #000; font-weight: normal; }
+  .nav { display: flex; justify-content: space-between; gap: 1em;
+         margin: 1.5em 0; padding: 0.7em 1em; background: #fff;
+         border: 2px solid #000; border-radius: 4px; }
+  .nav a { text-decoration: underline; color: #000; font-size: 1.05em; }
+  .nav a:hover { text-decoration: none; }
+  .lead { margin: 0.5em 0 1.2em; }
+  .legend { border: 2px solid #000; border-radius: 6px;
+            padding: 0.7em 1em; margin: 1.2em 0; font-size: 0.95em; }
+  .legend span.sym { font-size: 1.2em; font-weight: bold; }
+
+  /* ---- ключевые формы: переключатель ---- */
+  .switcher { display: grid; grid-template-columns: repeat(auto-fill,
+              minmax(150px, 1fr)); gap: 0.7em; margin: 1em 0 1.5em; }
+  .switcher a { display: block; border: 2px solid #000; border-radius: 6px;
+                padding: 0.7em 0.9em; text-align: center; text-decoration: none; }
+  .switcher a:hover { background: #000; color: #fff; }
+  .switcher a:hover .he { color: #fff; }
+  .switcher a .he { display: block; margin-bottom: 0.25em; }
+  .switcher a .name { font-weight: bold; font-size: 0.95em; }
+  .switcher a .sub { font-size: 0.8em; font-style: italic; }
+
+  /* ---- карточки форм (Справочник) ---- */
+  .paradigm { display: grid; grid-template-columns: repeat(auto-fill,
+              minmax(170px, 1fr)); gap: 0.7em; margin: 0.8em 0 1.4em; }
+  .form-card { border: 2px solid #000; border-radius: 6px;
+               padding: 0.7em 0.8em; text-align: center; display: flex;
+               flex-direction: column; justify-content: center; }
+  .form-card .he { display: block; margin-bottom: 0.25em; }
+  .form-card .gloss { display: block; font-size: 0.95em; }
+  .form-card .tag { display: block; font-size: 0.8em; font-weight: bold;
+                    margin-top: 0.3em; }
+  .form-card.not-attested { border-style: dashed; font-style: italic; }
+  .form-card.not-attested .he { font-size: 1.4em; }
+
+  /* ---- тренажёр: details ---- */
+  details.form-train { border: 2px solid #000; border-radius: 6px;
+                       padding: 0.6em 0.8em; margin: 0.5em 0; }
+  details.form-train summary { cursor: pointer; font-weight: bold;
+                               font-size: 1em; }
+  details.form-train summary::-webkit-details-marker { display: none; }
+  details.form-train summary::before { content: '▸ ';
+                                       font-size: 1em; margin-right: 0.3em; }
+  details.form-train[open] summary::before { content: '▾ '; }
+  details.form-train .body { margin-top: 0.6em; padding-top: 0.5em;
+                             border-top: 1px solid #000; }
+  details.form-train .body .gloss { font-weight: bold; }
+  details.form-train .body .analysis { font-size: 0.95em; }
+  details.form-train .he { display: inline; font-size: 1.6em;
+                            vertical-align: middle; }
+
+  /* ---- лествица пород ---- */
+  .ladder { margin: 1em 0; }
+  .ladder-row { display: grid; grid-template-columns: 1fr 2.5em 1fr;
+                align-items: stretch; margin: 0.4em 0; }
+  .ladder-row .heb, .ladder-row .aram { border: 2px solid #000;
+                border-radius: 6px; padding: 0.6em 0.9em; text-align: center;
+                display: flex; align-items: center; justify-content: center; }
+  .ladder-row .arrow { display: flex; align-items: center;
+                       justify-content: center; font-size: 1.4em;
+                       font-weight: bold; }
+  .ladder-row .empty { border-style: dashed; font-style: italic; }
+  .ladder-row.extra { font-style: italic; }
+  .ladder-header { display: grid; grid-template-columns: 1fr 2.5em 1fr;
+                   margin-bottom: 0.5em; font-weight: bold;
+                   border-bottom: 2px solid #000; padding-bottom: 0.3em;
+                   text-align: center; }
+  .ladder-header .arrow { text-align: center; }
+
+  /* ---- примечание ---- */
+  .note { border: 2px solid #000; border-radius: 6px;
+          padding: 0.9em 1.1em; margin: 1.4em 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex043.html">← Предыдущая: Среднеарамейский</a>
+  <a href="lex045.html">Следующая →</a>
+</nav>
+
+<h1>Таблица 1. Парадигма сильного глагола (Qal)</h1>
+
+<p class="lead">
+  Парадигма сильного глагола породы Qal / Pə‘al дана в трёх режимах. Первый —
+  «Ключевые формы» — это компактный перечень шести времён, с которых удобно
+  начинать повторение. Второй — «Справочник» — полная парадигма, все формы
+  открыты. Третий — «Тренажёр» — те же формы, но перевод скрыт под спойлером:
+  откройте его, чтобы проверить себя. Отдельный раздел — «Лествица пород»
+  (Таблица 2), где показано соответствие пород библейского иврита и
+  библейского арамейского.
+</p>
+
+<div class="legend">
+  <p><span class="sym">✔</span> — форма засвидетельствована в библейском арамейском корпусе.
+     <span class="sym">⊘</span> — форма в корпусе не засвидетельствована
+     (реконструирована или отсутствует).
+     В карточках форм используется сокращённая помета лица и числа:
+     <em>3ms</em> — 3-е л. м. ед.; <em>3fs</em> — 3-е л. ж. ед.;
+     <em>2ms</em> — 2-е л. м. ед.; <em>2fs</em> — 2-е л. ж. ед.;
+     <em>1cs</em> — 1-е л. ед.; <em>2mp</em> — 2-е л. м. мн.;
+     <em>3mp</em> — 3-е л. м. мн.; <em>3fp</em> — 3-е л. ж. мн.;
+     <em>2fp</em> — 2-е л. ж. мн.; <em>1cp</em> — 1-е л. мн.</p>
+</div>
+
+<h2>Ключевые формы шести времён</h2>
+
+<div class="switcher">
+  <a href="#perfect">
+    <span class="he">כְּתַב</span>
+    <span class="name">Perfect</span>
+    <span class="sub">3ms · «он написал»</span>
+  </a>
+  <a href="#imperfect">
+    <span class="he">יִכְתֹּב</span>
+    <span class="name">Imperfect</span>
+    <span class="sub">3ms · «он напишет»</span>
+  </a>
+  <a href="#part-active">
+    <span class="he">כָּתֵב</span>
+    <span class="name">Part. act.</span>
+    <span class="sub">ms · «пишущий»</span>
+  </a>
+  <a href="#part-passive">
+    <span class="he">כְּתִיב</span>
+    <span class="name">Part. pass.</span>
+    <span class="sub">ms · «написанный»</span>
+  </a>
+  <a href="#imperative">
+    <span class="he">כְּתֹב</span>
+    <span class="name">Imperative</span>
+    <span class="sub">ms · «пиши»</span>
+  </a>
+  <a href="#infinitive">
+    <span class="he">מִכְתָּב</span>
+    <span class="name">Infinitive</span>
+    <span class="sub">«писание»</span>
+  </a>
+</div>
+
+<h2>Справочник: все формы открыты</h2>
+
+<h3 id="perfect">Perfect (перфект)</h3>
+<div class="paradigm">
+  <div class="form-card"><span class="he">כְּתַב</span><span class="gloss">он написал</span><span class="tag">3ms</span></div>
+  <div class="form-card"><span class="he">כְּתַבַת</span><span class="gloss">она написала</span><span class="tag">3fs</span></div>
+  <div class="form-card"><span class="he">כְּתַבְתְּ</span><span class="gloss">ты написал</span><span class="tag">2ms</span></div>
+  <div class="form-card"><span class="he">כְּתַבְתְּ</span><span class="gloss">ты написала</span><span class="tag">2fs</span></div>
+  <div class="form-card"><span class="he">כְּתַבִית</span><span class="gloss">я написал</span><span class="tag">1cs</span></div>
+  <div class="form-card"><span class="he">כְּתַבְתּוּן</span><span class="gloss">вы написали</span><span class="tag">2mp</span></div>
+  <div class="form-card"><span class="he">כְּתַבוּ</span><span class="gloss">они написали</span><span class="tag">3mp</span></div>
+  <div class="form-card"><span class="he">כְּתַבָה</span><span class="gloss">они (жен.) написали</span><span class="tag">3fp · также <span class="he">כתבו</span></span></div>
+</div>
+
+<h3 id="imperfect">Imperfect (имперфект)</h3>
+<div class="paradigm">
+  <div class="form-card"><span class="he">יִכְתֹּב</span><span class="gloss">он напишет</span><span class="tag">3ms</span></div>
+  <div class="form-card"><span class="he">תִּכְתֹּב</span><span class="gloss">она напишет</span><span class="tag">3fs</span></div>
+  <div class="form-card"><span class="he">תִּכְתֹּב</span><span class="gloss">ты напишешь</span><span class="tag">2ms</span></div>
+  <div class="form-card"><span class="he">תִּכְתְּבִי</span><span class="gloss">ты (жен.) напишешь</span><span class="tag">2fs</span></div>
+  <div class="form-card"><span class="he">אֶכְתֹּב</span><span class="gloss">я напишу</span><span class="tag">1cs</span></div>
+  <div class="form-card"><span class="he">תִּכְתְּבוּן</span><span class="gloss">вы напишете</span><span class="tag">2mp</span></div>
+  <div class="form-card"><span class="he">יִכְתְּבוּן</span><span class="gloss">они напишут</span><span class="tag">3mp</span></div>
+  <div class="form-card"><span class="he">יִכְתְּבָן</span><span class="gloss">они (жен.) напишут</span><span class="tag">3fp</span></div>
+</div>
+
+<h3 id="part-active">Participle Active (причастие действительное)</h3>
+<div class="paradigm">
+  <div class="form-card"><span class="he">כָּתֵב</span><span class="gloss">пишущий</span><span class="tag">ms</span></div>
+  <div class="form-card"><span class="he">כָּתְבָה</span><span class="gloss">пишущая</span><span class="tag">fs</span></div>
+  <div class="form-card"><span class="he">כָּתְבִין</span><span class="gloss">пишущие</span><span class="tag">mp</span></div>
+  <div class="form-card"><span class="he">כָּתְבָן</span><span class="gloss">пишущие (жен.)</span><span class="tag">fp</span></div>
+</div>
+
+<h3 id="part-passive">Past Passive (причастие страдательное)</h3>
+<div class="paradigm">
+  <div class="form-card"><span class="he">כְּתִיב</span><span class="gloss">написанный</span><span class="tag">ms</span></div>
+  <div class="form-card"><span class="he">כְּתִיבָה</span><span class="gloss">написанная</span><span class="tag">fs</span></div>
+  <div class="form-card"><span class="he">כְּתִיבִין</span><span class="gloss">написанные</span><span class="tag">mp</span></div>
+  <div class="form-card"><span class="he">כְּתִיבָן</span><span class="gloss">написанные (жен.)</span><span class="tag">fp</span></div>
+</div>
+
+<h3 id="imperative">Imperative (императив)</h3>
+<div class="paradigm">
+  <div class="form-card"><span class="he">כְּתֹב</span><span class="gloss">пиши</span><span class="tag">ms</span></div>
+  <div class="form-card"><span class="he">כְּתֻבִי</span><span class="gloss">пиши (жен.)</span><span class="tag">fs</span></div>
+  <div class="form-card"><span class="he">כְּתֻבוּ</span><span class="gloss">пишите</span><span class="tag">mp</span></div>
+  <div class="form-card not-attested"><span class="he">⊘</span><span class="gloss">не засвидетельствовано</span><span class="tag">2fp</span></div>
+</div>
+
+<h3 id="infinitive">Infinitive (инфинитив)</h3>
+<div class="paradigm">
+  <div class="form-card"><span class="he">מִכְתָּב</span><span class="gloss">писание</span><span class="tag">masc./fem.</span></div>
+</div>
+
+<h2>Тренажёр: проверь себя</h2>
+
+<p>Каждая форма — раскрывающийся блок. Сначала видна только арамейская графика;
+нажмите, чтобы открыть перевод и грамматическую помету.</p>
+
+<h3>Perfect (перфект)</h3>
+<details class="form-train">
+  <summary><span class="he">כְּתַב</span> — 3ms</summary>
+  <div class="body"><p class="gloss">он написал</p><p class="analysis">Корень <span class="he">כתב</span>; порода Qal / Pə‘al; Perfect 3ms.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתַבַת</span> — 3fs</summary>
+  <div class="body"><p class="gloss">она написала</p><p class="analysis">Perfect 3fs.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתַבְתְּ</span> — 2ms / 2fs</summary>
+  <div class="body"><p class="gloss">ты написал / ты написала</p><p class="analysis">В арамейском формы 2ms и 2fs совпадают.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתַבִית</span> — 1cs</summary>
+  <div class="body"><p class="gloss">я написал</p><p class="analysis">Perfect 1cs.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתַבְתּוּן</span> — 2mp</summary>
+  <div class="body"><p class="gloss">вы написали</p><p class="analysis">Perfect 2mp с окончанием -תּוּן.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתַבוּ</span> — 3mp</summary>
+  <div class="body"><p class="gloss">они написали</p><p class="analysis">Perfect 3mp.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתַבָה</span> — 3fp</summary>
+  <div class="body"><p class="gloss">они (жен.) написали</p><p class="analysis">Perfect 3fp; вариант написания — <span class="he">כתבו</span>.</p></div>
+</details>
+
+<h3>Imperfect (имперфект)</h3>
+<details class="form-train">
+  <summary><span class="he">יִכְתֹּב</span> — 3ms</summary>
+  <div class="body"><p class="gloss">он напишет</p><p class="analysis">Imperfect 3ms.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">תִּכְתֹּב</span> — 3fs / 2ms</summary>
+  <div class="body"><p class="gloss">она напишет / ты напишешь</p><p class="analysis">Формы 3fs и 2ms совпадают.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">תִּכְתְּבִי</span> — 2fs</summary>
+  <div class="body"><p class="gloss">ты (жен.) напишешь</p><p class="analysis">Imperfect 2fs.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">אֶכְתֹּב</span> — 1cs</summary>
+  <div class="body"><p class="gloss">я напишу</p><p class="analysis">Imperfect 1cs.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">תִּכְתְּבוּן</span> — 2mp</summary>
+  <div class="body"><p class="gloss">вы напишете</p><p class="analysis">Imperfect 2mp с окончанием -וּן.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">יִכְתְּבוּן</span> — 3mp</summary>
+  <div class="body"><p class="gloss">они напишут</p><p class="analysis">Imperfect 3mp.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">יִכְתְּבָן</span> — 3fp</summary>
+  <div class="body"><p class="gloss">они (жен.) напишут</p><p class="analysis">Imperfect 3fp.</p></div>
+</details>
+
+<h3>Participle Active (причастие действительное)</h3>
+<details class="form-train">
+  <summary><span class="he">כָּתֵב</span> — ms</summary>
+  <div class="body"><p class="gloss">пишущий</p><p class="analysis">Qal active participle, ms.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כָּתְבָה</span> — fs</summary>
+  <div class="body"><p class="gloss">пишущая</p><p class="analysis">Qal active participle, fs.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כָּתְבִין</span> — mp</summary>
+  <div class="body"><p class="gloss">пишущие</p><p class="analysis">Qal active participle, mp.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כָּתְבָן</span> — fp</summary>
+  <div class="body"><p class="gloss">пишущие (жен.)</p><p class="analysis">Qal active participle, fp.</p></div>
+</details>
+
+<h3>Past Passive (причастие страдательное)</h3>
+<details class="form-train">
+  <summary><span class="he">כְּתִיב</span> — ms</summary>
+  <div class="body"><p class="gloss">написанный</p><p class="analysis">Qal passive participle, ms.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתִיבָה</span> — fs</summary>
+  <div class="body"><p class="gloss">написанная</p><p class="analysis">Qal passive participle, fs.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתִיבִין</span> — mp</summary>
+  <div class="body"><p class="gloss">написанные</p><p class="analysis">Qal passive participle, mp.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתִיבָן</span> — fp</summary>
+  <div class="body"><p class="gloss">написанные (жен.)</p><p class="analysis">Qal passive participle, fp.</p></div>
+</details>
+
+<h3>Imperative (императив)</h3>
+<details class="form-train">
+  <summary><span class="he">כְּתֹב</span> — ms</summary>
+  <div class="body"><p class="gloss">пиши</p><p class="analysis">Qal imperative, ms.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתֻבִי</span> — fs</summary>
+  <div class="body"><p class="gloss">пиши (жен.)</p><p class="analysis">Qal imperative, fs.</p></div>
+</details>
+<details class="form-train">
+  <summary><span class="he">כְּתֻבוּ</span> — mp</summary>
+  <div class="body"><p class="gloss">пишите</p><p class="analysis">Qal imperative, mp.</p></div>
+</details>
+
+<h3>Infinitive (инфинитив)</h3>
+<details class="form-train">
+  <summary><span class="he">מִכְתָּב</span></summary>
+  <div class="body"><p class="gloss">писание</p><p class="analysis">Qal infinitive с префиксом <span class="he">מ</span>.</p></div>
+</details>
+
+<h2>Лествица пород (Таблица 2)</h2>
+
+<p>Соответствие пород библейского иврита и библейского арамейского дано в виде
+лествицы: слева — порода библейского иврита, справа — соответствующая ей порода
+библейского арамейского. Там, где соответствия нет, стоит знак <strong>⊘</strong>.</p>
+
+<div class="ladder">
+  <div class="ladder-header">
+    <div>Библейский иврит</div>
+    <div class="arrow">→</div>
+    <div>Библейский арамейский</div>
+  </div>
+
+  <div class="ladder-row">
+    <div class="heb">Qal</div>
+    <div class="arrow">→</div>
+    <div class="aram">Pə‘al</div>
+  </div>
+  <div class="ladder-row">
+    <div class="heb">Qal passive</div>
+    <div class="arrow">→</div>
+    <div class="aram">Pə‘il</div>
+  </div>
+  <div class="ladder-row">
+    <div class="heb">Niphal</div>
+    <div class="arrow">→</div>
+    <div class="aram empty">⊘ соответствия нет</div>
+  </div>
+  <div class="ladder-row">
+    <div class="heb">Pi‘el</div>
+    <div class="arrow">→</div>
+    <div class="aram">Pa‘el</div>
+  </div>
+  <div class="ladder-row">
+    <div class="heb">Pu‘al</div>
+    <div class="arrow">→</div>
+    <div class="aram">только причастие в <em>məPha‘al</em></div>
+  </div>
+  <div class="ladder-row">
+    <div class="heb">Hitpa‘el</div>
+    <div class="arrow">→</div>
+    <div class="aram">Hitpə‘el, Itpa‘el</div>
+  </div>
+  <div class="ladder-row">
+    <div class="heb">Hiph‘il</div>
+    <div class="arrow">→</div>
+    <div class="aram">Haph‘el, ’Aph‘el</div>
+  </div>
+  <div class="ladder-row">
+    <div class="heb">Hoph‘al</div>
+    <div class="arrow">→</div>
+    <div class="aram">Hoph‘al</div>
+  </div>
+  <div class="ladder-row extra">
+    <div class="heb">⊘ (в иврите нет)</div>
+    <div class="arrow">→</div>
+    <div class="aram">Shaph‘el</div>
+  </div>
+</div>
+
+<div class="note">
+  <p><strong>Как читать лествицу.</strong> Каждая строка — одна порода
+  библейского иврита и соответствующая ей порода библейского арамейского.
+  Знак <strong>⊘</strong> означает отсутствие соответствия: у породы Niphal
+  в библейском арамейском аналога нет (её функции берут на себя Hitpə‘el /
+  Itpa‘el и Pə‘il); породы Pu‘al в арамейском существует только как причастие
+  модели <em>məPha‘al</em>; порода Shaph‘el — дополнительная арамейская
+  порода, которой в библейском иврите нет.</p>
+</div>
+
+<h2>Продолжение текста</h2>
+
+<p>Разделы статьи, следующие за таблицами, уже опубликованы на сайте:</p>
+<ul>
+  <li><a href="lex041.html">Глагол, местоимения, синтаксис, лексика; элефантинский арамейский; документы Драйвера</a></li>
+  <li><a href="lex042.html">Древнеарамейский; официальный арамейский; происхождение фрагментов Ездры и Даниила; влияние на библейский иврит</a></li>
+  <li><a href="lex043.html">Среднеарамейский: надписи из неарамеоязычных регионов; таргумы Онкелоса и Ионафана</a></li>
+</ul>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex043.html">← Предыдущая: Среднеарамейский</a>
+  <a href="lex045.html">Следующая →</a>
+</nav>
+
+</body>
+</html>
