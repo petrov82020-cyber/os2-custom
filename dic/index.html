@@ -2,77 +2,444 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Арамейский язык — Оглавление</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>УМК «Изучаем арамейский язык» — Главная</title>
 <style>
-  body { font-family: Georgia, 'Times New Roman', serif; max-width: 900px;
-         margin: 2em auto; padding: 0 1em; line-height: 1.55; color: #222; }
-  h1 { font-size: 1.4em; } h2 { font-size: 1.15em; margin-top: 1.5em; }
-  .he { font-size: 1.7em; direction: rtl; unicode-bidi: isolate;
-        font-family: 'Times New Roman', 'David', 'FrankRuehl', serif; }
-  .nav { display: flex; justify-content: space-between; gap: 1em;
-         margin: 1.5em 0; padding: 0.6em 1em; background: #f4f4f4;
-         border: 1px solid #ccc; border-radius: 4px; }
-  .nav a { text-decoration: none; color: #0645ad; }
-  .nav a:hover { text-decoration: underline; }
-  .nav .disabled { color: #999; }
-  .toc { list-style: none; padding-left: 0; }
-  .toc li { margin: 0.35em 0; }
-  .toc h3 { font-size: 1.05em; margin: 1.4em 0 0.3em; color: #333;
-            border-bottom: 1px solid #ddd; padding-bottom: 0.2em; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; margin: 0;
+         padding: 0; line-height: 1.7; color: #000; font-size: 18px;
+         background: #fff; }
+  a { color: #000; }
+  a:visited { color: #000; }
+
+  /* ---------- ВЕРХНЕЕ МЕНЮ ---------- */
+  header.site-header { position: sticky; top: 0; z-index: 10;
+         background: #fff; border-bottom: 2px solid #000; }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 0.7em 1.2em;
+         display: flex; flex-wrap: wrap; align-items: center; gap: 1em; }
+  .brand { font-size: 1.25em; font-weight: bold; color: #000;
+           text-decoration: none; white-space: nowrap; }
+  .brand small { display: block; font-size: 0.72em; font-weight: normal;
+                 font-style: italic; }
+  nav.top-nav { margin-left: auto; }
+  nav.top-nav a { text-decoration: none; margin: 0 0.45em;
+                  border-bottom: 2px solid transparent; padding-bottom: 0.15em;
+                  font-size: 1em; }
+  nav.top-nav a:hover { border-bottom-color: #000; }
+
+  /* ---------- ОБЩИЙ КОНТЕЙНЕР ---------- */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 1.2em 2em; }
+  section { margin: 2.4em 0; }
+  section > h2 { font-size: 1.3em; border-bottom: 2px solid #000;
+                 padding-bottom: 0.25em; margin-bottom: 1em; }
+  .he { font-size: 1.8em; direction: rtl; unicode-bidi: isolate;
+        font-family: 'Times New Roman', 'David', 'FrankRuehl', serif;
+        white-space: nowrap; font-weight: normal; }
+
+  /* ---------- HERO ---------- */
+  .hero { border: 2px solid #000; border-radius: 6px; padding: 2em 1.5em;
+          text-align: center; margin: 1.5em 0; }
+  .hero h1 { font-size: 1.8em; margin: 0 0 0.5em; line-height: 1.35; }
+  .hero .subtitle { font-size: 1.1em; font-style: italic; margin: 0 0 1.2em; }
+  .hero .lead { max-width: 720px; margin: 0 auto 1.4em; }
+  .hero .cta { display: inline-block; padding: 0.6em 1.4em;
+               border: 2px solid #000; border-radius: 4px;
+               text-decoration: none; font-weight: bold; }
+  .hero .cta:hover { background: #000; color: #fff; }
+
+  /* ---------- ПРИНЦИПЫ ---------- */
+  ol.principles { padding-left: 1.4em; }
+  ol.principles li { margin: 0.7em 0; }
+
+  /* ---------- КАРТОЧКИ МОДУЛЕЙ ---------- */
+  .module-grid { display: grid; grid-template-columns: repeat(auto-fill,
+                 minmax(300px, 1fr)); gap: 1em; }
+  .module-card { border: 2px solid #000; border-radius: 6px; padding: 1em 1.1em;
+                 display: flex; flex-direction: column; }
+  .module-card .num { font-size: 0.85em; font-weight: bold;
+                      letter-spacing: 0.06em; margin-bottom: 0.3em; }
+  .module-card h3 { margin: 0 0 0.5em; font-size: 1.15em; line-height: 1.35; }
+  .module-card p { margin: 0 0 0.8em; font-size: 0.98em; }
+  .module-card .link { margin-top: auto; text-decoration: underline;
+                       font-weight: bold; }
+  .module-card .link:hover { text-decoration: none; }
+
+  /* ---------- СЛОВАРНЫЕ ГРУППЫ ---------- */
+  .dict-group { margin: 1.4em 0; border-left: 4px solid #000;
+                padding: 0.3em 0 0.3em 1em; }
+  .dict-group h3 { font-size: 1.1em; margin: 0 0 0.4em; }
+  .dict-group ul { list-style: none; padding-left: 0; margin: 0.3em 0; }
+  .dict-group li { margin: 0.35em 0; }
+  .dict-group a { text-decoration: underline; }
+  .dict-group a:hover { text-decoration: none; }
+
+  /* ---------- РЕСУРСЫ ---------- */
+  .resources h3 { font-size: 1.1em; margin-top: 1.2em; }
+  .resources ul { padding-left: 1.4em; }
+  .resources li { margin: 0.45em 0; }
+
+  /* ---------- ОГРАНИЧЕНИЯ ---------- */
+  .limits { border: 2px solid #000; border-radius: 6px; padding: 1em 1.2em; }
+  .limits ol { padding-left: 1.4em; margin: 0.5em 0 0; }
+  .limits li { margin: 0.5em 0; }
+
+  /* ---------- ПРАКТИКУМ ---------- */
+  .practicum-grid { display: grid; grid-template-columns: repeat(auto-fill,
+                    minmax(240px, 1fr)); gap: 1em; }
+  .practicum-card { border: 2px solid #000; border-radius: 6px;
+                    padding: 0.9em 1em; }
+  .practicum-card h3 { margin: 0 0 0.4em; font-size: 1.05em; }
+  .practicum-card p { margin: 0; font-size: 0.95em; }
+
+  /* ---------- ПОДВАЛ ---------- */
+  footer.site-footer { border-top: 2px solid #000; margin-top: 2em;
+                       padding: 1.2em 1.2em 2em; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  nav.bottom-nav { display: flex; flex-wrap: wrap; gap: 0.4em 1.2em;
+                   margin-bottom: 1em; }
+  nav.bottom-nav a { text-decoration: underline; }
+  nav.bottom-nav a:hover { text-decoration: none; }
+  .footer-meta { font-size: 0.92em; line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .header-inner { gap: 0.4em; }
+    nav.top-nav { margin-left: 0; width: 100%; }
+    nav.top-nav a { margin: 0 0.5em 0.3em 0; display: inline-block; }
+    .hero h1 { font-size: 1.45em; }
+  }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <a href="index.html">Оглавление</a>
-  <span class="disabled">← Предыдущая</span>
-  <a href="lex001.html">Начать: Слова 1–14 →</a>
-</nav>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      УМК «Изучаем арамейский язык»
+      <small>учебно-методический комплекс</small>
+    </a>
+    <nav class="top-nav">
+      <a href="#top">Главная</a>
+      <a href="#about">О комплексе</a>
+      <a href="#modules">Модули</a>
+      <a href="#dictionary">Словарь</a>
+      <a href="#practicum">Практикум</a>
+      <a href="#resources">Источники</a>
+    </nav>
+  </div>
+</header>
 
-<h1>Арамейский язык. Лексика и парадигмы</h1>
+<main>
 
-<h3>Раздел 1. Словарь (файл Aramaic01)</h3>
-<ol class="toc">
-  <li><a href="lex001.html">1. Слова 1–14</a></li>
-  <li><a href="lex002.html">2. Слова 15–28</a></li>
-  <li><a href="lex003.html">3. Слова 29–41</a></li>
-  <li><a href="lex004.html">4. Слова 42–53</a></li>
-  <li><a href="lex005.html">5. Парадигмы. 2.1. Сильный глагол, порода Qal</a></li>
-  <li><a href="lex006.html">6. 2.2. Соответствия пород. Примечание</a></li>
-</ol>
+  <section class="hero">
+    <h1>Учебно-методический комплекс<br>«Изучаем арамейский язык»</h1>
+    <p class="subtitle">От квадратного письма до реконструкции высказывания</p>
+    <p class="lead">
+      Комплекс рассчитан на всех изучающих арамейский язык: от тех, кто
+      впервые видит квадратное письмо, до тех, кто хочет перейти от чтения
+      библейских арамейских разделов к реконструкции и порождению собственных
+      высказываний. Методическое ядро — программа «К источникам»: работа с
+      первичными текстами, стратификация по периодам и диалектам,
+      различение засвидетельствованного и реконструированного.
+    </p>
+    <a class="cta" href="#modules">Перейти к модулям →</a>
+  </section>
 
-<h3>Раздел 2. Словарь (файл Aramaic02)</h3>
-<ol class="toc">
-  <li><a href="lex007.html">7. Слова 1–20</a></li>
-  <li><a href="lex008.html">8. Слова 21–44</a></li>
-  <li><a href="lex009.html">9. Слова 45–68</a></li>
-  <li><a href="lex010.html">10. Слова 69–92</a></li>
-  <li><a href="lex011.html">11. Слова 93–116</a></li>
-  <li><a href="lex012.html">12. Слова 117–140</a></li>
-  <li><a href="lex013.html">13. Слова 141–145. Qal перфект (галилейский арамейский)</a></li>
-  <li><a href="lex014.html">14. Qal имперфект. Склонение «стена» (<span class="he">שׁור</span>)</a></li>
-  <li><a href="lex015.html">15. Варианты и примечания</a></li>
-</ol>
+  <section id="about">
+    <h2>О комплексе</h2>
+    <p>
+      В основе УМК лежат пять принципов, уже сформулированных в программе
+      «К источникам».
+    </p>
+    <ol class="principles">
+      <li><strong>Хронологическая и диалектная стратификация.</strong>
+        Арамейский не монолитен: древнеарамейский, имперский, среднеарамейский,
+        позднеарамейский изучаются на своих собственных текстах. Проекция
+        поздних форм на ранние недопустима.</li>
+      <li><strong>Приоритет первичных источников.</strong> Надписи, папирусы,
+        свитки — основа; грамматики и словари — вспомогательные инструменты.</li>
+      <li><strong>Разделение засвидетельствованного и реконструированного.</strong>
+        Каждая форма получает маркировку: засвидетельствована в тексте
+        (например, <span class="he">מַלְכָּא</span> в Дан 2:4б–7:28) или
+        реконструирована сравнительно-исторически.</li>
+      <li><strong>Опора на библейский иврит без переноса ивритских моделей.</strong>
+        Сходство используется как опора, различие (фонология, морфология
+        состояний, синтаксис частиц) постоянно подчёркивается.</li>
+      <li><strong>Корпусная узость на первом этапе.</strong> Основной корпус —
+        арамейские разделы Даниила и Ездры, Иер 10:11, Быт 31:47. Таргумы,
+        Пешитта и более поздние диалекты не привлекаются как нормативный
+        материал для реконструкции библейского арамейского.</li>
+    </ol>
+  </section>
 
-<h3>Раздел 3. Словарь (файл Aramaic03)</h3>
-<ol class="toc">
-  <li><a href="lex016.html">16. № 23–44</a></li>
-  <li><a href="lex017.html">17. № 45–66</a></li>
-  <li><a href="lex018.html">18. № 67–88</a></li>
-  <li><a href="lex019.html">19. № 89–110</a></li>
-  <li><a href="lex020.html">20. № 111–132</a></li>
-  <li><a href="lex021.html">21. № 133–154</a></li>
-  <li><a href="lex022.html">22. № 155–176</a></li>
-  <li><a href="lex023.html">23. № 177–199</a></li>
-  <li><a href="lex024.html">24. № 213. Парадигмы 2.1–2.5</a></li>
-  <li><a href="lex025.html">25. Варианты и примечания</a></li>
-</ol>
+  <section id="modules">
+    <h2>Структура УМК: модули</h2>
+    <div class="module-grid">
 
-<nav class="nav">
-  <a href="index.html">Оглавление</a>
-  <span class="disabled">← Предыдущая</span>
-  <a href="lex001.html">Начать: Слова 1–14 →</a>
-</nav>
+      <div class="module-card">
+        <div class="num">МОДУЛЬ 0</div>
+        <h3>Введение в арамейский мир</h3>
+        <p>Ответы на вопросы, с которых начинают новички: что такое арамейский,
+          почему на нём говорил Иисус, чем он отличается от иврита, какие
+          системы письма использовались (финикийское, квадратное, сирийское),
+          как читать справа налево. Здесь же — краткая история изучения
+          арамейского в России (Волков, Дьяконов, Церетели, Лёзов).</p>
+        <a class="link" href="modul0.html">Подробнее →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="num">МОДУЛЬ 1</div>
+        <h3>Письмо и чтение</h3>
+        <p>Квадратное письмо, огласовка (тивериадская), основные правила
+          чтения. Упражнения на узнавание букв в реальных формах из
+          элефантинских документов и библейских текстов. Ответ на наивный
+          вопрос «с чего начать» — с алфавита, но сразу на материале
+          артефактов, а не абстрактных таблиц.</p>
+        <a class="link" href="modul1.html">Подробнее →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="num">МОДУЛЬ 2</div>
+        <h3>Фонология и морфология библейского арамейского</h3>
+        <p>Система пород (G, D, H, Hithpaal и т. д.), именные состояния
+          (абсолютное, сопряжённое, определённое), местоимения, предлоги,
+          частицы. Каждая парадигма иллюстрируется формами из Даниила и
+          Ездры. Сравнение с ивритом даётся там, где оно объясняет явление,
+          и снимается там, где может привести к ложной аналогии.</p>
+        <a class="link" href="modul2.html">Подробнее →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="num">МОДУЛЬ 3</div>
+        <h3>Синтаксис и порождение высказываний</h3>
+        <p>Порядок слов, именные и глагольные предложения, относительные
+          придаточные с <span class="he">דִּי</span>, конструкции
+          принадлежности, отрицание. Цель модуля — не только понимать текст,
+          но и строить собственные фразы на библейском арамейском. Критерий
+          успеха — свободный и точный перевод с греческого новозаветного
+          текста на библейский арамейский.</p>
+        <a class="link" href="modul3.html">Подробнее →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="num">МОДУЛЬ 4</div>
+        <h3>Корпусное чтение</h3>
+        <p>Последовательное чтение арамейских разделов Даниила и Ездры с
+          грамматическим разбором. Параллельно — чтение элефантинских
+          документов (TAD A1.1, A4.7 и др.) как примеров имперского
+          арамейского, близкого к библейскому, но не тождественного ему.
+          Каждый текст сопровождается указанием на то, что в нём
+          засвидетельствовано, а что реконструировано.</p>
+        <a class="link" href="modul4.html">Подробнее →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="num">МОДУЛЬ 5</div>
+        <h3>Сравнительный материал: что можно и чего нельзя</h3>
+        <p>Разбираются арабские и ивритские параллели, но только те, которые
+          объясняют конкретный фонологический или морфологический закон.
+          Сравнение «ради украшения» не допускается. Отдельный урок — почему
+          угаритский, аккадский и сирийский материал не может служить нормой
+          для библейского арамейского, но может быть полезен как
+          диагностический инструмент.</p>
+        <a class="link" href="modul5.html">Подробнее →</a>
+      </div>
+
+      <div class="module-card">
+        <div class="num">МОДУЛЬ 6</div>
+        <h3>Реконструкция и её границы</h3>
+        <p>Учащийся учится различать: (а) форму, засвидетельствованную в
+          масоретском тексте; (б) форму, реконструированную по
+          сравнительно-историческим данным; (в) форму, которая является
+          гипотезой о разговорном языке I в. н. э. (например, «галилейский
+          арамейский», для которого нет прямых текстов). Каждая реконструкция
+          маркируется как гипотеза.</p>
+        <a class="link" href="modul6.html">Подробнее →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="dictionary">
+    <h2>Словарь и учебные материалы</h2>
+    <p>
+      Ниже собраны уже опубликованные на сайте лексикографические и
+      парадигматические материалы. Они выстроены по трём тематическим
+      блокам и образуют справочный аппарат к модулям.
+    </p>
+
+    <div class="dict-group">
+      <h3>I. Лексика и парадигмы (базовый курс)</h3>
+      <ul>
+        <li><a href="lex001.html">Слова 1–14</a></li>
+        <li><a href="lex002.html">Слова 15–28</a></li>
+        <li><a href="lex003.html">Слова 29–41</a></li>
+        <li><a href="lex004.html">Слова 42–53</a></li>
+        <li><a href="lex005.html">Парадигмы. 2.1. Сильный глагол, порода Qal</a></li>
+        <li><a href="lex006.html">2.2. Соответствия пород. Примечание</a></li>
+        <li><a href="lex007.html">Слова 1–20 (продолжение курса)</a></li>
+        <li><a href="lex008.html">Слова 21–44</a></li>
+        <li><a href="lex009.html">Слова 45–68</a></li>
+        <li><a href="lex010.html">Слова 69–92</a></li>
+        <li><a href="lex011.html">Слова 93–116</a></li>
+        <li><a href="lex012.html">Слова 117–140</a></li>
+        <li><a href="lex013.html">Слова 141–145. Qal перфект (галилейский арамейский)</a></li>
+        <li><a href="lex014.html">Qal имперфект. Склонение «стена» (<span class="he">שׁוּר</span>)</a></li>
+        <li><a href="lex015.html">Варианты и примечания</a></li>
+        <li><a href="lex016.html">№ 23–44 (третий блок курса)</a></li>
+        <li><a href="lex017.html">№ 45–66</a></li>
+        <li><a href="lex018.html">№ 67–88</a></li>
+        <li><a href="lex019.html">№ 89–110</a></li>
+        <li><a href="lex020.html">№ 111–132</a></li>
+        <li><a href="lex021.html">№ 133–154</a></li>
+        <li><a href="lex022.html">№ 155–176</a></li>
+        <li><a href="lex023.html">№ 177–199</a></li>
+        <li><a href="lex024.html">№ 213. Парадигмы 2.1–2.5</a></li>
+        <li><a href="lex025.html">Варианты и примечания</a></li>
+      </ul>
+    </div>
+
+    <div class="dict-group">
+      <h3>II. Словарные статьи на корень <span class="he">שְׁתֵי</span> / <span class="he">שָׁתָה</span> — «пить»</h3>
+      <ul>
+        <li><a href="lex026.html">Статья Ястрова <span class="he">שְׁתֵי, שְׁתָא</span> I — «пить» (арамейское)</a></li>
+        <li><a href="lex027.html">Статья Ястрова <span class="he">שתי, שָׁתָה</span> I — «пить» (библейский иврит)</a></li>
+        <li><a href="lex028.html">Арамейские формы (17 карточек)</a></li>
+        <li><a href="lex029.html">Полный алфавитный список арамейских слов, № 1–13</a></li>
+        <li><a href="lex030.html">Полный алфавитный список, № 14–26</a></li>
+        <li><a href="lex031.html">Полный алфавитный список, № 27–39</a></li>
+      </ul>
+    </div>
+
+    <div class="dict-group">
+      <h3>III. Титулы и понятия учителя (<span class="he">רַב</span>, <span class="he">רַבִּי</span>, <span class="he">רַבָּן</span>, <span class="he">רַבּוּנִי</span>)</h3>
+      <ul>
+        <li><a href="lex032.html">Почему «мальпана» и «море» не передают титул</a></li>
+        <li><a href="lex033.html">«Раб» (<span class="he">רַב</span>) — базовый титул учителя</a></li>
+        <li><a href="lex034.html">Данные словарей: титулы и функции</a></li>
+        <li><a href="lex035.html">mlpn, mlpnˀ (<span class="he">מַלְפָּן, מַלְפָּנָא</span>) — «учитель»</a></li>
+        <li><a href="lex036.html">Корень ˀlp / ylp (<span class="he">אָלַף / יָלַף</span>) — базовый глагол учения</a></li>
+        <li><a href="lex037.html">Часть I. Английский язык: полный синонимический ряд</a></li>
+        <li><a href="lex038.html">Часть II. Арамейский язык: полный перечень лексем</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="practicum">
+    <h2>Практикум, тестирование, тренировочные задания</h2>
+    <p>
+      Интерактивная часть комплекса. Каждый модуль завершается корпусным
+      заданием: прочитать фрагмент, определить, какие формы засвидетельствованы,
+      какие реконструированы, и объяснить, на каком основании. Итоговый
+      проект — перевод небольшого греческого новозаветного отрывка на
+      библейский арамейский с комментарием, в котором учащийся обосновывает
+      каждый выбор формы.
+    </p>
+    <div class="practicum-grid">
+      <div class="practicum-card">
+        <h3>Тренировочные задания</h3>
+        <p>Упражнения на узнавание букв, чтение огласованных форм,
+          определение породы и состояния имени. Привязаны к модулям 1–2.</p>
+      </div>
+      <div class="practicum-card">
+        <h3>Корпусные задания</h3>
+        <p>Разбор фрагментов из арамейских разделов Даниила и Ездры,
+          элефантинских документов. Проверка умения отличать
+          засвидетельствованное от реконструированного.</p>
+      </div>
+      <div class="practicum-card">
+        <h3>Тестирование</h3>
+        <p>Промежуточные и итоговые тесты по каждому модулю. Формат:
+          выбор формы, подстановка, разбор предложения, перевод.</p>
+      </div>
+      <div class="practicum-card">
+        <h3>Итоговый проект</h3>
+        <p>Перевод греческого новозаветного отрывка на библейский арамейский
+          с обоснованием каждого выбора формы.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" class="resources">
+    <h2>Источники и ресурсы</h2>
+
+    <h3>Русскоязычные источники</h3>
+    <ul>
+      <li>Волков И. М. Арамейские документы иудейской колонии на Элефантине
+        V века до Р. Х. (1915) — первая русскоязычная публикация переводов;
+        используется как вводный материал по элефантинскому арамейскому.</li>
+      <li>Дьяконов И. М. Языки древней Передней Азии (1967) —
+        историко-филологический очерк арамейского языка.</li>
+      <li>Церетели К. Г. Арамейский язык (1991) — грамматический очерк.</li>
+      <li>Лёзов С. В. Имперский арамейский язык (2009) — современный
+        грамматический очерк, ближайший к задачам УМК.</li>
+      <li>Штейнберг О. Н. Словарь библейского иврита и арамейского
+        (халдейского) языка — исторический словарь, полезный как справочный
+        материал, с оговоркой о его возрасте.</li>
+      <li>Цолин Д. Арамейский язык библейских текстов и Таргума Онкелоса.
+        Учебное пособие (2013) — единственное русскоязычное учебное пособие,
+        которое можно использовать как параллельный курс, но с критической
+        проверкой.</li>
+    </ul>
+
+    <h3>Англоязычные источники (критический и справочный аппарат)</h3>
+    <ul>
+      <li>Comprehensive Aramaic Lexicon (CAL) — онлайн-лексикон всех
+        диалектов арамейского с возможностью поиска по корню, канонической
+        форме и полной форме в тексте.</li>
+      <li>Porten B., Yardeni A. Textbook of Aramaic Documents from Ancient
+        Egypt (TAD, 4 vols., 1986–1999) — стандартное критическое издание
+        элефантинских документов.</li>
+      <li>Muraoka T., Porten B. A Grammar of Egyptian Aramaic (1998/2003) —
+        грамматика египетского арамейского, необходимая для работы с TAD.</li>
+      <li>Rosenthal F. A Grammar of Biblical Aramaic — классическая
+        грамматика библейского арамейского (в УМК используется как
+        справочная, но не как нормативная).</li>
+      <li>Gzella H. Обзорные работы по истории арамейского языка — для
+        историко-лингвистического контекста.</li>
+    </ul>
+
+    <p>
+      Немецкие, французские и иные издания привлекаются точечно, там, где
+      они дают то, чего нет в русско- и англоязычных работах (например,
+      детальные этимологические разборы или издания конкретных надписей).
+    </p>
+  </section>
+
+  <section id="limits">
+    <h2>Чего в УМК не будет</h2>
+    <div class="limits">
+      <p>УМК не будет:</p>
+      <ol>
+        <li>пересказывать Пешитту как источник арамейского оригинала;</li>
+        <li>смешивать диалекты и периоды;</li>
+        <li>выдавать реконструкцию за засвидетельствованный текст;</li>
+        <li>использовать сравнение «ради красоты»;</li>
+        <li>заменять работу с артефактами чтением готовых переводов.</li>
+      </ol>
+      <p>Эти ограничения — не идеологические, а методические: без них
+        реконструкция теряет смысл.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="bottom-nav">
+      <a href="#top">Наверх ↑</a>
+      <a href="#about">О комплексе</a>
+      <a href="#modules">Модули</a>
+      <a href="#dictionary">Словарь</a>
+      <a href="#practicum">Практикум</a>
+      <a href="#resources">Источники</a>
+    </nav>
+    <div class="footer-meta">
+      <p>УМК «Изучаем арамейский язык», 2026.</p>
+      <p>Лицензия: доступно всем. Открытый доступ ко всем материалам и их
+        свободное копирование и тиражирование.</p>      
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
