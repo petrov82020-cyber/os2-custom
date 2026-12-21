@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Арамейско-английский словарь — часть 2 (ל–פ)</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 1000px;
+         margin: 2em auto; padding: 0 1.2em; line-height: 1.7;
+         color: #000; font-size: 18px; background: #fff; }
+  h1 { font-size: 1.5em; line-height: 1.45; }
+  .he { font-size: 1.8em; direction: rtl; unicode-bidi: isolate;
+        font-family: 'Times New Roman', 'David', 'FrankRuehl', serif;
+        white-space: nowrap; }
+  .nav { display: flex; justify-content: space-between; gap: 1em;
+         margin: 1.5em 0; padding: 0.7em 1em;
+         border: 2px solid #000; border-radius: 4px; }
+  .nav a { text-decoration: underline; color: #000; font-size: 1.05em; }
+  .nav a:hover { text-decoration: none; }
+  input[type="text"] { width: 100%; font-size: 1.1em; padding: 0.5em 0.8em;
+         border: 2px solid #000; border-radius: 4px; font-family: inherit; }
+  .vkbd { display: flex; flex-wrap: wrap; gap: 0.3em; margin: 0.6em 0 1em; }
+  .vkbd button { font-size: 1.3em; padding: 0.15em 0.5em; min-width: 1.8em;
+         border: 2px solid #000; border-radius: 4px; background: #fff;
+         cursor: pointer; font-family: 'Times New Roman', 'David', serif; }
+  .vkbd button:hover { background: #000; color: #fff; }
+  .vkbd button.clr { font-size: 0.9em; min-width: auto; padding: 0.3em 0.8em; }
+  table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+  th { text-align: left; padding: 0.5em; border-bottom: 2px solid #000;
+       font-weight: bold; }
+  td { padding: 0.5em; border-bottom: 1px solid #000; vertical-align: top; }
+  td.s { white-space: nowrap; font-weight: bold; }
+  td.note { font-size: 0.9em; }
+  .count { font-size: 0.9em; margin: 0.3em 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex085.html">← Предыдущая: Арамейско-английский, ч. 1 (א–כ)</a>
+  <a href="lex087.html">Следующая: Арамейско-английский, ч. 3 (צ–ת) →</a>
+</nav>
+
+<h1>Арамейско-английский словарь библейского арамейского<br>Часть 2: ל–פ</h1>
+
+<p>Словарь охватывает лексику арамейских разделов Библии (Дан 2:4б–7:28; Езд 4:8–6:18, 7:12–26; Иер 10:11; Быт 31:47). Номера Стронга указаны обязательно. Поиск работает по английскому слову, по арамейскому с огласовками и без огласовок. Виртуальная клавиатура — для ввода арамейских букв.</p>
+
+<p class="count" id="count"></p>
+
+<input type="text" id="q" placeholder="Поиск: английское слово, арамейское слово (с огласовкой или без), номер Стронга (H...)">
+
+<div class="vkbd" id="vkbd"></div>
+
+<table>
+<thead>
+<tr><th>Арамейский</th><th>Strong</th><th>English</th><th>Примечание</th></tr>
+</thead>
+<tbody id="tb"></tbody>
+</table>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex085.html">← Предыдущая: Арамейско-английский, ч. 1 (א–כ)</a>
+  <a href="lex087.html">Следующая: Арамейско-английский, ч. 3 (צ–ת) →</a>
+</nav>
+
+<script>
+const RAW = `לָא|H3808–H3809|not|
+לֵב|H3820–H3821|heart|
+לְבַב|H3824–H3825|heart|
+לְבֵשׁ|H3847–H3848|clothe|
+לְבוּשׁ|H3830–H3831|garment|
+לָהֵן|H3860–H3861|therefore|
+לֵוָי|H3878–H3879|Levite|
+לְוָת|H3890|to, at|
+לְחֵם|H3899–H3900|bread, feast|
+לְחֵנָה|H3904|concubine|
+לֵילָא|H3915–H3916|night|
+לִשָּׁן|H3956–H3961|tongue|
+מָה|H3964|what|
+מְאָה|H3967–H3969|hundred|
+מֹאזַנְיָא|H3977|scales|
+מֵאמַר|H3983|word|
+מָאן|H3984|vessel|
+מְגַר|H4049|overthrow|
+מָדַי|H4076–H4077|Medes|
+מָה|H4101|what|
+מוֹת|H4193|death|
+מְחָא|H4223|smite|
+מְטָא|H4291|reach|
+מִישָׁאֵל|H4333|Mishael|
+מֵישַׁךְ|H4336|Meshach|
+מְלָא|H4391|fill|
+מְלַח|H4416|salt|
+מְלַח|H4415|eat salt|
+מֶלֶךְ|H4430|king|
+מַלְכָּה|H4433|queen|
+מַלְכוּ|H4437|royalty|
+מְלֵךְ|H4431|counsel|
+מְלַל|H4449|speak|
+מִלָּה|H4406|word|
+מַן|H4479|who|
+מִן|H4481|from|
+מִנְדָּה|H4061|tribute|
+מְנָה|H4483|number|
+מְנֵא|H4484|mina|
+נְבִיא|H5029–H5030|prophet|
+נְבוּאָה|H5017|prophesying|
+נְבוּכַדְנֶצַּר|H5020|Nebuchadnezzar|
+נְבִזְבָּה|H5023|reward|
+נֶבְרַשְׁתָּא|H5043|candlestick|
+נְגַד|H5047|stream|
+נֶגֶד|H5048–H5049|before|
+נָגְהָא|H5051–H5053|brightness|
+נְדַב|H5068–H5069|volunteer|
+נִדְבָּךְ|H5073|row|
+נְדַד|H5074–H5075|flee|
+נִדְנֵה|H5084–H5085|sheath|
+נְהַר|H5102–H5103|river|
+נְהִיר / נְהוֹר|H5094|light|
+נַהִירוּ|H5094|illumination|
+נוּד|H5075|flee|
+נְוָלוּ|H5122|refuse-heap|
+נוּר|H5135–H5216|fire|
+נְזַק|H5142|suffer injury|
+נְחָשׁ|H5174|copper|
+נְחֵת|H5181–H5182|descend|
+נְטַל|H5190–H5191|lift|
+נְטַר|H5201–H5202|keep|
+נִיחוֹחִין|H5207–H5208|soothing offerings|
+נְכַס|H5232–H5233|riches|
+נְמַר|H5245–H5246|leopard|
+נְסַךְ|H5255–H5256|pull away|
+נְסַךְ|H5258–H5260|pour out|
+נְסַךְ|H5261–H5262|drink-offering|
+נְפַל|H5307–H5308|fall|
+נְפַק|H5312|go out|
+נִפְקָה|H5313|outlay|
+נִצְבָּה|H5324–H5326|firmness|
+נְצַח|H5329–H5330|excel|
+נְצַל|H5337–H5338|deliver|
+נְקֵא|H5343–H5352|clean|
+נְקַשׁ|H5367–H5368|knock|
+נְשָׂא|H5375–H5376|lift|
+נִשְׁמָה|H5395–H5397|breath|
+נְשַׁר|H5403–H5404|eagle|
+נִשְׁתְּוָן|H5406–H5407|letter|
+נְתִינִין|H5411–H5414|Nethinim|
+נְתַן|H5414–H5415|give|
+מַתְּנָא|H4978|gift|
+נְתַר|H5426|strip off|
+סְבַל|H5445–H5446|bear|
+סְבַר|H5452|think|
+סְגִד|H5456–H5457|worship|
+סְגַן|H5460–H5461|prefect|
+סְגַר|H5462–H5463|shut|
+סוּמְפֹּנְיָה|H5481|bagpipe|
+סוּף|H5486–H5487|be fulfilled|
+סוֹף|H5491|end|
+סְלֵק|H5559|come up|
+סְעַד|H5583|support|
+סְפַר|H5609|book|
+סָפֵר|H5613|scribe|
+כַּרְבָּל|H5622|mantle|
+סָרַךְ|H5632|chief|
+סְתַר I|H5641–H5642|hide|
+סְתַר II|H5642|destroy|
+עֲבַד|H5648–H5647|do|
+עֲבַד|H5649–H5650|servant|
+עֲבֵד נְגוֹ|H5665|Abednego|
+עֲבִידָה|H5656–H5673|work|
+מַעֲבַד|H4567|work|
+עֲבַר|H5675–H5676|beyond|
+עֲדָה|H5709|pass away|
+עַד|H5705|until|
+עִדָּן|H5732|time|
+עוֹד|H5750–H5751|still|
+עֲוָיָה|H5753|iniquity|
+עוֹף|H5774–H5776|fowl|
+עוּר|H5784|chaff|
+עִזְקָה|H5824|signet-ring|
+עֶזְרָא|H5830–H5831|Ezra|
+עֲזַרְיָה|H5838–H5839|Azariah|
+עַיִן|H5869–H5870|eye|
+עִיר|H5894|watcher|
+עֲלָת|H5928|burnt-offering|
+עִלָּי|H5943|Most High|
+עֶלְיוֹן|H5945–H5946|Most High|
+עֲלִי|H5952|roof-chamber|
+עַל|H5922|upon|
+עֵלָּא|H5924|above|
+עִלָּה|H5931|matter|
+עֲלַל|H5954|enter|
+מֶעָל|H4606|going in|
+עָלַם|H5957|perpetuity|
+עֵלְמָיֵא|H5962|Elamites|
+עֲלַע|H5967|rib|
+עַם|H5971–H5972|people|
+עִם|H5973–H5974|with|
+עֲמִיק|H5994|deep|
+עֲמַר|H6015|wool|
+עֲנָה I|H6032|answer|
+עֲנָי|H6033|poor|
+עֵז|H5796|goat|
+עֲנָן|H6050–H6051|cloud|
+עֲנַף|H6056–H6057|bough|
+עֲנָשׁ|H6065–H6066|confiscation|
+עֳפִי|H6074|leafage|
+עֲצַב|H6088|grieve|
+עִקַּר|H6136|root|
+עֲקַר|H6132|be rooted up|
+עֲרַב|H6151|mix|
+עֲרָד|H6167|wild ass|
+עַרְוָה|H6168|dishonour|
+עָר|H6146|foe|
+עֲשַׂב|H6611|herbage|
+עֲשַׂר|H6236|ten|
+עֶשְׂרִין|H6243|twenty|
+עֲשִׁת|H6246|think|
+עֲתִיד|H6257|ready|
+עַתִּיק|H6267–H6268|ancient|
+פֶּחָה|H6347|governor|
+פֶּחָר|H6353|potter|
+פְּטַשׁ|H6361|garment (uncertain)|BDB: «meaning dub.»
+פְּלַג|H6385–H6386|divide|
+פְּלַג|H6387|half|
+פְּלֻגָּה|H6392|division|
+פְּלַח|H6399|serve|
+פָּלְחָן|H6402|service|
+פֻּם|H6433|mouth|
+פְּסַנְטֵרִין|H6460|psaltery|
+פַּס|H6447|palm|
+פַּרְזֶל|H6523|iron|
+פְּרַס|H6536–H6537|break in two|
+פְּרֵס|H6537|half-mina|
+פָּרַס|H6540|Persia|
+פַּרְסַר|H6543|Persian|
+פְּרַק|H6562|tear away|
+פְּרַשׁ|H6567–H6568|make distinct|
+פַּרְשֶׁגֶן|H6573|copy|
+פְּשַׁר|H6590|interpret|
+פְּשַׁר|H6591–H6592|interpretation|
+פִּתְגָם|H6600|command|
+פְּתַח|H6605–H6606|open|
+פְּתָי|H6613|breadth|`;
+
+const DATA = RAW.trim().split('\n').map(l => {
+  const p = l.split('|');
+  return { he: p[0], s: p[1], en: p[2] || '', note: p[3] || '' };
+});
+
+function norm(s) {
+  return s.replace(/[\u0591-\u05C7]/g, '')
+          .replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ')
+          .replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
+}
+
+const VK_LETTERS = ["א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל",
+                    "מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","ך","ם","ן","ף","ץ"];
+const vkbd = document.getElementById('vkbd');
+VK_LETTERS.forEach(ch => {
+  const b = document.createElement('button');
+  b.textContent = ch;
+  b.onclick = () => { const q = document.getElementById('q'); q.value += ch; q.focus(); apply(); };
+  vkbd.appendChild(b);
+});
+const clr = document.createElement('button');
+clr.textContent = '× Очистить';
+clr.className = 'clr';
+clr.onclick = () => { document.getElementById('q').value = ''; apply(); };
+vkbd.appendChild(clr);
+
+function render(rows) {
+  const tb = document.getElementById('tb');
+  tb.innerHTML = '';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><span class="he">${r.he}</span></td>` +
+                   `<td class="s">${r.s}</td>` +
+                   `<td>${r.en}</td>` +
+                   `<td class="note">${r.note || ''}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('count').textContent =
+    `Найдено: ${rows.length} из ${DATA.length} (часть 2: ל–פ). ` +
+    `Полный поиск по всем арамейским словам — см. части 1–3.`;
+}
+
+function apply() {
+  const q = document.getElementById('q').value.trim();
+  if (!q) { render(DATA); return; }
+  const ql = q.toLowerCase();
+  const nq = norm(q);
+  const rows = DATA.filter(r =>
+    r.en.toLowerCase().includes(ql) ||
+    r.he.includes(q) ||
+    norm(r.he).includes(nq) ||
+    r.s.toLowerCase().includes(ql)
+  );
+  render(rows);
+}
+
+document.getElementById('q').addEventListener('input', apply);
+render(DATA);
+</script>
+
+</body>
+</html>

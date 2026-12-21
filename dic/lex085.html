@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Арамейско-английский словарь — часть 1 (א–כ)</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 1000px;
+         margin: 2em auto; padding: 0 1.2em; line-height: 1.7;
+         color: #000; font-size: 18px; background: #fff; }
+  h1 { font-size: 1.5em; line-height: 1.45; }
+  .he { font-size: 1.8em; direction: rtl; unicode-bidi: isolate;
+        font-family: 'Times New Roman', 'David', 'FrankRuehl', serif;
+        white-space: nowrap; }
+  .nav { display: flex; justify-content: space-between; gap: 1em;
+         margin: 1.5em 0; padding: 0.7em 1em;
+         border: 2px solid #000; border-radius: 4px; }
+  .nav a { text-decoration: underline; color: #000; font-size: 1.05em; }
+  .nav a:hover { text-decoration: none; }
+  input[type="text"] { width: 100%; font-size: 1.1em; padding: 0.5em 0.8em;
+         border: 2px solid #000; border-radius: 4px; font-family: inherit; }
+  .vkbd { display: flex; flex-wrap: wrap; gap: 0.3em; margin: 0.6em 0 1em; }
+  .vkbd button { font-size: 1.3em; padding: 0.15em 0.5em; min-width: 1.8em;
+         border: 2px solid #000; border-radius: 4px; background: #fff;
+         cursor: pointer; font-family: 'Times New Roman', 'David', serif; }
+  .vkbd button:hover { background: #000; color: #fff; }
+  .vkbd button.clr { font-size: 0.9em; min-width: auto; padding: 0.3em 0.8em; }
+  table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+  th { text-align: left; padding: 0.5em; border-bottom: 2px solid #000;
+       font-weight: bold; }
+  td { padding: 0.5em; border-bottom: 1px solid #000; vertical-align: top; }
+  td.s { white-space: nowrap; font-weight: bold; }
+  td.note { font-size: 0.9em; }
+  .count { font-size: 0.9em; margin: 0.3em 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex084.html">← Предыдущая: Алфавитный список</a>
+  <a href="lex086.html">Следующая: Арамейско-английский, ч. 2 (ל–ת) →</a>
+</nav>
+
+<h1>Арамейско-английский словарь библейского арамейского<br>Часть 1: א–כ</h1>
+
+<p>Словарь охватывает лексику арамейских разделов Библии (Дан 2:4б–7:28; Езд 4:8–6:18, 7:12–26; Иер 10:11; Быт 31:47). Номера Стронга указаны обязательно. Поиск работает по английскому слову, по арамейскому с огласовками и без огласовок. Виртуальная клавиатура — для ввода арамейских букв.</p>
+
+<p class="count" id="count"></p>
+
+<input type="text" id="q" placeholder="Поиск: английское слово, арамейское слово (с огласовкой или без), номер Стронга (H...)">
+
+<div class="vkbd" id="vkbd"></div>
+
+<table>
+<thead>
+<tr><th>Арамейский</th><th>Strong</th><th>English</th><th>Примечание</th></tr>
+</thead>
+<tbody id="tb"></tbody>
+</table>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex084.html">← Предыдущая: Алфавитный список</a>
+  <a href="lex086.html">Следующая: Арамейско-английский, ч. 2 (ל–ת) →</a>
+</nav>
+
+<script>
+// Данные: арамейское (с огласовкой) | Strong | English | примечание
+// note пустой, если нет примечания.
+const RAW = `אַב|H2|father|
+אֵב|H4|fruit|В арамейском только «плод» (H3 евр. — «зелёное растение»)
+אֲבַד|H7|perish, destroy|
+אֶבֶן|H69|stone|
+אִגְּרָא|H104|letter|
+אֱדַיִן|H116|then|
+אֲדָר|H144|Adar|
+אִדַּר|H147|threshing-floor|
+אֲדַרְגָּזַר|H148|counsellor|
+אַדְרַזְדָּא|H149|diligently|
+אֶדְרַע|H153|force, arm|Параллельная форма H1872 (דְּרַע)
+אֲזָא|H228|make hot, heat|
+אַזְדָּא|H230|sure, certain|Этимология от H228 сомнительна
+אֲזַל|H236|go|
+אזן|H239|weigh|
+אַחְמְתָא|H307|Achmetha|
+אַחַר|H311|after|
+אָחֳרִי|H317|another (f)|
+אָחֳרָן|H321|another (m)|H318 и H321 — параллельные номера
+אֲחַשְׁדַּרְפְּנִין|H324|satraps|
+אִילָן|H363|tree|
+אֵימְתָן|H574|terrible|
+אִיתַי|H383|there is|
+אֲכַל|H399|eat, devour|
+אַל|H409|not|
+אֵל|H412|these|
+אֱלָהּ|H426|God, god|
+אֵלֶּה|H429|these|
+אֲלוּ|H431|behold|
+אִלֵּין|H459|these|
+אִלֵּךְ|H479|these|
+אֲלַף|H505|thousand|
+אַמָּה|H520|cubit|
+אֻמָּה|H523|nation|
+אֲמַן|H539|believe, trust|
+אֲמַר|H560|say|
+אִמַּר|H563|lamb|
+אֲנָא|H576|I|
+אֲנָה|H589|I|
+אִנּוּן|H581|they|
+אֲנַחְנָא|H586|we|
+אֲנַס|H598|oppress|
+אֲנַף|H600|face, anger|
+אֱנָשׁ|H606|man|
+אַנְתְּ|H607|thou|
+אַנְתּוּן|H608|ye|
+אֱסוּר|H613|band, bond|
+אָסְנַפַּר|H620|Asnappar|
+אָסְפַּרְנָא|H629|diligently|
+אֱסָר|H633|interdict|
+אָע|H636|wood|
+אַף|H637–H638|also|В арамейском только «также»; «гнев» (H638) не засвидетельствовано
+אֲפָרְסָיֵא|H670|Apharsites|
+אֲפָרְסְכָיֵא|H671|Apharsachites|
+אַפְּתֹם|H674|treasurer (uncertain)|Значение предположительное; BDB: «of uncertain mng.»
+אַרְגְּוָן|H713|purple|
+אֲרוּ|H718|behold|
+אֹרַח|H735|way|
+אַרְיֵה|H744|lion|
+אַרִיךְ|H749|fitting, proper|Strong: «долгий»; BDB: «достойный»
+אַרְכָּה|H754|lengthening|
+אַרְכְּוָיֵא|H756|Archevites|
+אֲרַע|H772|earth|
+אַרְעִי|H773|bottom|
+אֲרַק|H778|earth (var)|
+אַרְתַּחְשַׂשְׂתְּא|H783|Artaxerxes|
+אֶשָּׁא|H784–H785|fire|
+אשׁ|H787|foundation|
+אָשַׁף|H825–H826|conjurer, astrologer|
+אֻשַּׁרְנָא|H846|wall|BDB: «meaning dubious»
+אֲתָה|H857–H858|come|
+אַתּוּן|H861|furnace|
+אֲתַר|H870|place|
+בִּאישׁ|H873|bad|
+בְּאֵשׁ|H887–H888|be evil|
+בָּבֶל|H894–H895|Babylon|
+בָּבְלָי|H896|Babylonian|
+בְּדַר|H921|scatter|
+בְּהִילוּ|H924|haste|
+בְּהַל|H927|alarm, dismay|
+בִּית|H956|lodge|
+בְּטֵל|H988|cease|
+בֵּין|H996|between|
+בִּינָה|H998|understanding|
+בִּירְתָא|H1001|castle|
+בַּיִת|H1004|house|
+בָּל|H1079|mind|
+בְּלַא|H1080|wear away|
+בְּלוֹ|H1093|tribute|
+בֵּלְטְשַׁאצַּר|H1096|Belteshazzar|
+בֵּלְשַׁאצַּר|H1113|Belshazzar|
+בְּנָא|H1124|build|
+בִּנְיָן|H1147|building|
+בְּנַס|H1149|be angry|
+בְּעָא|H1156|ask, seek|
+בָּעוּ|H1159|petition|
+בְּעֵל|H1169|owner, lord|
+בְּקְעָא|H1236|plain|
+בְּקַר|H1240|inquire|
+בַּר|H1247|son|
+בַּר|H1251|field|
+בְּרַךְ|H1288|bless|
+בְּרַךְ|H1291|knee|
+בְּרַם|H1297|only, but|
+בְּשַׂר|H1321|flesh|
+בַּת|H1325|bath (measure)|
+גֵּוָה|H1344|pride|
+גַּב|H1355|back, side|
+גֹּב|H1358|pit, den|
+גְּבוּרָה|H1370|might|
+גְּבַר|H1399|man|
+גִּבָּר|H1401|mighty|
+גְדָבְרַיָּא|H1411|treasurers|BDB: «dub.»
+גְּדַד|H1414|hew down|
+גַּו|H1459|midst|
+גֵּוָה|H1467|pride|
+גִּזְבָּר|H1490|treasurer|
+גְּזַר|H1505|cut, determine|
+גְּזֵרָה|H1510|decree|
+גִּיר|H1528|plaster|
+גַּלְגַּל|H1535|wheel|
+גְּלָא|H1540–H1541|reveal, exile|
+גָּלוּ|H1547|exile|
+גָּלַל|H1556|roll|
+גְּלָל|H1560|rolling|
+גְּמַר|H1585|complete|
+גְּנַז|H1595–H1596|treasure|
+גַּף|H1611|wing|
+גְּרַם|H1634–H1635|bone|
+גְּשֵׁם|H1653|body|
+דָּא|H1668|this (f)|
+דֹּב|H1677–H1678|bear|
+דְּבַח|H1684|sacrifice|
+דִּבַח|H1685|sacrifice|
+דְּבֵק|H1692–H1693|cling|
+דִּבְרָה|H1700–H1701|cause|
+זָהָב|H1722|gold|
+דְּהוּא|H1723|Dinaite (uncertain)|BDB: «dub.»
+דּוּר|H1752–H1753|dwell|
+דָּר|H1755|generation|
+דּוּרָא|H1757|Dura|
+דּוּשׁ|H1759|tread down|
+דַּחֲוָה|H1761|music (uncertain)|BDB: «dub.»
+דְּחַל|H1763|fear|
+דִּי|H1768|who, which|
+דִּין|H1777|judge|
+דִּין|H1780|judgment|
+דַּיָּן|H1782|judge|
+דִּינָיֵא|H1784|Dinaites|Значение спорное
+דֵּךְ|H1791|this|
+דִּכֵּן|H1797|this|
+דְּבַר|H1798|ram|
+דִּכְרוֹן|H1799|record|
+דְּלַק|H1814|burn|
+דְּמָה|H1819|be like|
+דְּנָה|H1836|this|
+דָּנִיֵּאל|H1841|Daniel|
+דְּקַק|H1855|break in pieces|
+דָּר|H1859|generation|
+דָּרְיָוֶשׁ|H1868|Darius|
+דְּרָע|H1872|arm|
+דָּת|H1882|decree, law|
+דֶּתֶא|H1883|grass|
+דְּתָבָר|H1884|judge|
+הָא|H1888|behold|
+הֵא|H1888|behold|
+הַדָּבַר|H1907|counsellor|
+הַדָּם|H1917|member|
+הֲדַר|H1922|glorify|
+הֲדַר|H1923|honour|
+הוּא|H1931|he|
+הֲוָא|H1934|be|
+הֲלַךְ|H1946|go|
+הֵיכַל|H1965|palace|
+הֲלָךְ|H1983|toll|
+הִמּוֹ|H1994|they|
+הַמְנִיכָא|H2002|chain|
+הֵן|H2005|if, behold|
+הַרְהֹר|H2031|thought|
+זְבַן|H2084|buy|
+זְהַר|H2095|be warned|
+זוּד|H2103|be presumptuous|
+זוּן|H2109|feed|
+זוּע|H2111|tremble|
+זִיו|H2122|brightness|
+זָכוּ|H2136|purity|
+זְכַרְיָה|H2148|Zechariah|
+זְמַן|H2166|time|
+זְמַן|H2164|agree|
+זְמָר|H2167|music|
+זַמָּר|H2171|singer|
+זַן|H2177|kind|
+זְעִק|H2199|cry|
+זְעֵיר|H2192|little|
+זְקַף|H2210|raise|
+זְרֻבָּבֶל|H2216|Zerubbabel|
+זְרַע|H2232|seed|
+חֲבַל|H2255|destroy|
+חֲבָל|H2257|hurt|
+חֲבוּלָא|H2248|injury|
+חֲבַר|H2269|fellow|
+חַבְרָה|H2273|fellow (f)|
+חַגַּי|H2292|Haggai|
+חֶדְוָה|H2304|joy|
+חֲדִי|H2306|breast|
+חֲדַת|H2319|new|
+חֲוָה|H2324|declare|
+חוּט|H2338|repair|Значение предположительное
+חִוָּר|H2357|white|
+חֲזָה|H2370|see|
+חֶזוּ|H2376|vision|
+חֲזוֹת|H2379|sight|
+חֲטָי|H2399|sin|
+חַטָּיָא|H2403|sin-offering|
+חֲיָא|H2418|live|
+חַי|H2416|living|
+חֵיוָא|H2423|beast|
+חַיִל|H2428|strength, army|
+חַכִּים|H2445|wise|
+חָכְמָה|H2452|wisdom|
+חֲלָק|H2508|portion|
+חֲמַר|H2561–H2562|wine|
+חִנְטָה|H2591|wheat|
+חֲנֻכָּה|H2597–H2598|dedication|
+חֲנַן|H2603–H2604|show favour|
+חֲנַנְיָה|H2608|Hananiah|
+חַסִּיר|H2627|lacking|
+חֲסֵן|H2630–H2631|possess|
+חֵסֶן|H2632|power|
+חֲסַף|H2635–H2636|clay|
+חֲצַף|H2685|be harsh|
+חָרַב|H2717–H2718|be waste|
+חַרְטֹם|H2748–H2749|magician|
+חֲרַךְ|H2761|singe|
+חֲרַץ|H2783|loin|
+חֲשַׁב|H2803–H2804|think, account|
+חֲשׁוֹךְ|H2816|darkness|
+חֲשַׁח|H2818|need|
+חַשְׁחוּ|H2819|need|
+חֲשַׁל|H2827|shatter|
+חֲתַם|H2856–H2857|seal|
+טְאֵב|H2868|be good|
+טָב|H2869|good|
+טַבָּח|H2876–H2877|guard|
+טוּר|H2906|mountain|
+טְוָת|H2908|fasting|
+טִין|H2917|clay|
+טַל|H2919–H2920|dew|
+טְלַל|H2926–H2927|shade|
+טְעֵם|H2938–H2939|feed|
+טְעֵם|H2940–H2942|command, taste|
+טְפַר|H2953|claw|
+טְרַד|H2956–H2957|drive|
+טַרְפְּלָיֵא|H2967|Tarpelites|
+יְבַל|H2986–H2987|bring|
+יַבֶּשֶׁת|H3007|earth|
+יְגַר|H3026|heap|
+יַד|H3027–H3028|hand|
+יְדָא|H3029–H3034|praise|
+יְדַע|H3045–H3046|know|
+יְהַב|H3051–H3052|give|
+יְהוּד|H3061–H3063|Judah|
+יְהוּדַי|H3062–H3064|Jew|
+יוֹם|H3117–H3118|day|
+יוֹצָדָק|H3136|Jozadak|
+יְטַב|H3191|be good|
+יְכִל|H3201–H3202|be able|
+יַם|H3220–H3221|sea|
+יְסַף|H3254–H3255|add|
+יְעַט|H3272–H3289|advise|
+יָעֵט|H3272|counsellor|
+יְצָא|H3319|go out|
+יְצַב|H3321|make certain|
+יַצִּיב|H3330|certain|
+יְקַד|H3344–H3345|burn|
+יְקֵדָה|H3346|burning|
+יַקִּיר|H3358|honourable|
+יְקָר|H3366–H3367|honour|
+יְרוּשְׁלֵם|H3389–H3390|Jerusalem|
+יְרַח|H3391–H3393|month|
+יַרְכָּה|H3409–H3410|thigh|
+יֵשׁוּעַ|H3442–H3443|Jeshua|
+יָת|H3487|accusative marker|
+יְתִב|H3488|sit|
+יַתִּיר|H3493|pre-eminent|
+כְּדַב|H3538|false|
+כֹּה|H3541–H3542|here|
+כְּהַל|H3546|be able|
+כֹּהֵן|H3548–H3549|priest|
+כַּוָּה|H3551|window|
+כּוֹרֶשׁ|H3566–H3567|Cyrus|
+כִּכַּר|H3604|talent|
+כְּלַל|H3634–H3635|complete|
+כֹּל|H3605–H3606|all|
+כֵּן|H3651–H3652|thus|
+כְּנֵמָא|H3660|accordingly|
+כְּנַשׁ|H3664–H3673|gather|
+כְּנָת|H3675|associate|
+כָּרְסֵא|H3764|throne|
+כְּסַף|H3702|silver|
+כְּעַן|H3705–H3706|now|
+כְּפַחת|H3729|bind|
+כְּרָא|H3735|be distressed|
+כַּרְבְּלָא|H3737|helmet|
+כָּרוֹז|H3744|herald|
+כְּרַז|H3745|proclaim|
+כַּשְׂדָּי|H3778–H3779|Chaldean|
+כְּתַב|H3789–H3790|write|
+כְּתָב|H3792|writing|
+כְּתַל|H3796–H3797|wall|`;
+
+const DATA = RAW.trim().split('\n').map(l => {
+  const p = l.split('|');
+  return { he: p[0], s: p[1], en: p[2] || '', note: p[3] || '' };
+});
+
+// Нормализация: удалить огласовку и заменить конечные формы
+function norm(s) {
+  return s.replace(/[\u0591-\u05C7]/g, '')
+          .replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ')
+          .replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
+}
+
+// Порядок букв алеф-бет
+const HEB = "אבגדהוזחטיכלמנסעפצקרשת";
+function hebIdx(he) {
+  const first = norm(he)[0] || '';
+  return HEB.indexOf(first);
+}
+
+// Подмножество текущего файла: א–כ (индексы 0–10 включительно)
+const CURRENT = DATA.filter(r => hebIdx(r.he) <= 10);
+
+// Сортировка по алеф-бету
+CURRENT.sort((a, b) => {
+  const ia = hebIdx(a.he), ib = hebIdx(b.he);
+  if (ia !== ib) return ia - ib;
+  return a.he.localeCompare(b.he, 'he');
+});
+
+// Виртуальная клавиатура
+const VK_LETTERS = ["א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל",
+                    "מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","ך","ם","ן","ף","ץ"];
+const vkbd = document.getElementById('vkbd');
+VK_LETTERS.forEach(ch => {
+  const b = document.createElement('button');
+  b.textContent = ch;
+  b.onclick = () => { const q = document.getElementById('q'); q.value += ch; q.focus(); apply(); };
+  vkbd.appendChild(b);
+});
+const clr = document.createElement('button');
+clr.textContent = '× Очистить';
+clr.className = 'clr';
+clr.onclick = () => { document.getElementById('q').value = ''; apply(); };
+vkbd.appendChild(clr);
+
+// Отрисовка
+function render(rows) {
+  const tb = document.getElementById('tb');
+  tb.innerHTML = '';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><span class="he">${r.he}</span></td>` +
+                   `<td class="s">${r.s}</td>` +
+                   `<td>${r.en}</td>` +
+                   `<td class="note">${r.note || ''}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('count').textContent =
+    `Найдено: ${rows.length} из ${CURRENT.length} (часть 1: א–כ). ` +
+    `Полный поиск по всем арамейским словам — см. части 1 и 2.`;
+}
+
+// Фильтр
+function apply() {
+  const q = document.getElementById('q').value.trim();
+  if (!q) { render(CURRENT); return; }
+  const ql = q.toLowerCase();
+  const nq = norm(q);
+  const rows = DATA.filter(r =>
+    r.en.toLowerCase().includes(ql) ||
+    r.he.includes(q) ||
+    norm(r.he).includes(nq) ||
+    r.s.toLowerCase().includes(ql)
+  );
+  render(rows);
+}
+
+document.getElementById('q').addEventListener('input', apply);
+render(CURRENT);
+</script>
+
+</body>
+</html>

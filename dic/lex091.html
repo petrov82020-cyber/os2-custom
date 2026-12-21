@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Английско-арамейский словарь — часть 4 (I–N)</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 1000px;
+         margin: 2em auto; padding: 0 1.2em; line-height: 1.7;
+         color: #000; font-size: 18px; background: #fff; }
+  h1 { font-size: 1.5em; line-height: 1.45; }
+  .he { font-size: 1.8em; direction: rtl; unicode-bidi: isolate;
+        font-family: 'Times New Roman', 'David', 'FrankRuehl', serif;
+        white-space: nowrap; }
+  .nav { display: flex; justify-content: space-between; gap: 1em;
+         margin: 1.5em 0; padding: 0.7em 1em;
+         border: 2px solid #000; border-radius: 4px; }
+  .nav a { text-decoration: underline; color: #000; font-size: 1.05em; }
+  .nav a:hover { text-decoration: none; }
+  input[type="text"] { width: 100%; font-size: 1.1em; padding: 0.5em 0.8em;
+         border: 2px solid #000; border-radius: 4px; font-family: inherit; }
+  .vkbd { display: flex; flex-wrap: wrap; gap: 0.3em; margin: 0.6em 0 1em; }
+  .vkbd button { font-size: 1.3em; padding: 0.15em 0.5em; min-width: 1.8em;
+         border: 2px solid #000; border-radius: 4px; background: #fff;
+         cursor: pointer; font-family: 'Times New Roman', 'David', serif; }
+  .vkbd button:hover { background: #000; color: #fff; }
+  .vkbd button.clr { font-size: 0.9em; min-width: auto; padding: 0.3em 0.8em; }
+  table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+  th { text-align: left; padding: 0.5em; border-bottom: 2px solid #000;
+       font-weight: bold; }
+  td { padding: 0.5em; border-bottom: 1px solid #000; vertical-align: top; }
+  td.en { font-weight: bold; white-space: nowrap; }
+  td.s { white-space: nowrap; }
+  td.note { font-size: 0.9em; }
+  .count { font-size: 0.9em; margin: 0.3em 0; }
+  .info { font-size: 0.95em; margin: 0.8em 0; padding: 0.5em 0.8em;
+          border-left: 3px solid #000; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex090.html">← Предыдущая: Английско-арамейский, ч. 3 (E–H)</a>
+  <a href="lex092.html">Следующая: Английско-арамейский, ч. 5 (O–S) →</a>
+</nav>
+
+<h1>Английско-арамейский словарь библейского арамейского<br>Часть 4: I–N</h1>
+
+<p>Словарь охватывает лексику арамейских разделов Библии (Дан 2:4б–7:28; Езд 4:8–6:18, 7:12–26; Иер 10:11; Быт 31:47). Номера Стронга указаны обязательно. Поиск работает по английскому слову, по арамейскому с огласовками и без огласовок, по номеру Стронга. Виртуальная клавиатура — для ввода арамейских букв.</p>
+
+<div class="info">
+<strong>Организация словаря.</strong> Английские заголовки расположены по алфавиту. Если одному английскому слову соответствуют несколько арамейских лексем, они перечислены через «; », номера Стронга — в том же порядке. В примечании указывается спорное или уточняющее сведение. Предлоги и частицы, не имеющие отдельного номера Стронга в стандартной нумерации, в словарь не включены.
+</div>
+
+<p class="count" id="count"></p>
+
+<input type="text" id="q" placeholder="Поиск: английское слово, арамейское слово (с огласовкой или без), номер Стронга (H...)">
+
+<div class="vkbd" id="vkbd"></div>
+
+<table>
+<thead>
+<tr><th>English</th><th>Арамейский</th><th>Strong</th><th>Примечание</th></tr>
+</thead>
+<tbody id="tb"></tbody>
+</table>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex090.html">← Предыдущая: Английско-арамейский, ч. 3 (E–H)</a>
+  <a href="lex092.html">Следующая: Английско-арамейский, ч. 5 (O–S) →</a>
+</nav>
+
+<script>
+const RAW = `I|אֲנָא; אֲנָה|H576; H589|H576 — в Дан 2:8; H589 — основная форма
+idol|צְלֵם|H6754–H6755|то же, что «image»
+if|הֵן|H2005|
+image|צְלֵם|H6754–H6755|
+iniquity|עֲוָיָה|H5753|
+inquire|בְּקַר|H1240|
+interdict|אֱסָר|H633|
+interpret|פְּשַׁר|H6590|
+interpretation|פְּשַׁר|H6591–H6592|
+iron|פַּרְזֶל|H6523|
+is|אִיתַי|H383|экзистенциальная частица «есть, имеется»
+Jerusalem|יְרוּשְׁלֵם|H3389–H3390|
+Jeshua|יֵשׁוּעַ|H3442–H3443|
+Jew|יְהוּדַי|H3062–H3064|
+joint|קְטַר|H7001|корень — H7000 (קְטַר «связывать»)
+Jozadak|יוֹצָדָק|H3136|
+joy|חֶדְוָה|H2304|
+judge (n)|דַּיָּן|H1782|
+judge (v)|דִּין; שְׁפַט|H1777; H8199–H8200|
+judgment|דִּין|H1780|
+keep|נְטַר|H5201–H5202|
+kind|זַן|H2177|
+king|מֶלֶךְ|H4430|
+kingdom|מַלְכוּ|H4437|
+knee|בְּרַךְ|H1291|
+know|יְדַע|H3045–H3046|
+lamb|אִמַּר|H563|
+law|דָּת|H1882|или «decree»
+lead|הֲלַךְ|H1946|Haph. — «вести»; Pe. — «идти»
+leafage|עֳפִי|H6074|или «foliage»
+leopard|נְמַר|H5245–H5246|
+letter|אִגְּרָא; נִשְׁתְּוָן|H104; H5406–H5407|H104 — «письмо, послание»; H5406–H5407 — «официальный документ» (перс. заимствование)
+Levite|לֵוָי|H3878–H3879|
+light|נְהִיר; נְהוֹר|H5094|Ктив נְהִיר, Кре נְהוֹר — вариант огласовки
+like (v)|דְּמָה; שְׁוָה|H1819; H7737|H1819 — «быть подобным»; H7737 — «уподоблять»
+lion|אַרְיֵה|H744|
+little|זְעֵיר|H2192|
+live|חֲיָא|H2418|
+living|חַי|H2416|
+lodge|בִּית|H956|
+loin|חֲרַץ|H2783|
+lord|מָרֵא; בְּעֵל; רַבְרְבָן|H4576; H1169; H7261|H4576 — «Господь» (о Боге, Дан 5:23); H1169 — «господин, владыка»; H7261 — «вельможа»
+low|שְׁפַל|H8215|
+man|גְּבַר; אֱנָשׁ|H1399; H606|H1399 — «муж, человек»; H606 — «человек, человечество»
+many|רַב|H7227–H7239|«большой, великий, многочисленный»
+Medes|מָדַי|H4076–H4077|H4076 — народ/страна; H4077 — вариант в Дан 6:1
+member|הַדָּם|H1917|перс. заимствование
+mercy|רַחֲמִין|H7356|мн. ч. с интенсивным значением
+midst|גַּו|H1459|
+might|גְּבוּרָה; תְּקָף; חֵסֶן|H1370; H8632; H2632|H1370 — «могущество»; H8632 — «сила, могущество»; H2632 — «царская власть»
+mind|בָּל|H1079|
+minister (n)|הַדָּבַר; יָעֵט|H1907; H3272|H1907 — перс. заимствование; H3272 — «советник»
+minister (v)|שְׁמַשׁ|H8120|Pa'el — «служить» (о небесном служении, Дан 7:10)
+mina|מְנֵא|H4484|мера веса; в Дан 5:25–26 — игра слов с מְנָה
+mix|עֲרַב|H6151|
+moment|שָׁעָה|H8160|
+month|יְרַח|H3391–H3393|
+Most High|עִלָּי; עֶלְיוֹן|H5943; H5945–H5946|H5943 — Ктив עִלָּי, Кре עִלָּאָה; H5945–H5946 — «Всевышний»
+mountain|טוּר|H2906|
+mouth|פֻּם|H6433|
+music|זְמָר|H2167|
+mystery|רָז|H7328|перс. заимствование; «тайна»
+name|שֻׁם|H8034–H8036|
+nation|אֻמָּה|H523|
+neck|צַוַּאר|H6676|
+need|חֲשַׁח; חַשְׁחוּ|H2818; H2819|H2818 — глагол «нуждаться» и сущ. «нужное»; H2819 — сущ. «нужное»
+night|לֵילָא|H3915–H3916|
+now|כְּעַן|H3705–H3706|вариант — כְּעֶנֶת (H3706) в Ездре
+number (n)|מִנְיָן|H4510|Езд 6:17; связано с מְנָה (H4483)
+number (v)|מְנָה|H4483|«исчислять»; в Дан 5:26 — игра слов с מְנֵא (H4484)`;
+
+const DATA = RAW.trim().split('\n').map(l => {
+  const p = l.split('|');
+  return { en: p[0], he: p[1] || '', s: p[2] || '', note: p[3] || '' };
+});
+
+DATA.sort((a, b) => {
+  const ka = a.en.replace(/\(.*\)/, '').trim().toLowerCase();
+  const kb = b.en.replace(/\(.*\)/, '').trim().toLowerCase();
+  if (ka !== kb) return ka < kb ? -1 : 1;
+  return a.en.localeCompare(b.en);
+});
+
+function norm(s) {
+  return s.replace(/[\u0591-\u05C7]/g, '')
+          .replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ')
+          .replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
+}
+
+const VK_LETTERS = ["א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל",
+                    "מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","ך","ם","ן","ף","ץ"];
+const vkbd = document.getElementById('vkbd');
+VK_LETTERS.forEach(ch => {
+  const b = document.createElement('button');
+  b.textContent = ch;
+  b.onclick = () => { const q = document.getElementById('q'); q.value += ch; q.focus(); apply(); };
+  vkbd.appendChild(b);
+});
+const clr = document.createElement('button');
+clr.textContent = '× Очистить';
+clr.className = 'clr';
+clr.onclick = () => { document.getElementById('q').value = ''; apply(); };
+vkbd.appendChild(clr);
+
+function render(rows) {
+  const tb = document.getElementById('tb');
+  tb.innerHTML = '';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    const heCell = r.he ? `<span class="he">${r.he}</span>` : '—';
+    tr.innerHTML = `<td class="en">${r.en}</td>` +
+                   `<td>${heCell}</td>` +
+                   `<td class="s">${r.s || '—'}</td>` +
+                   `<td class="note">${r.note || ''}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('count').textContent =
+    `Найдено: ${rows.length} из ${DATA.length} (часть 4: I–N). ` +
+    `Полный поиск по всем английским словам — см. части 1–6.`;
+}
+
+function apply() {
+  const q = document.getElementById('q').value.trim();
+  if (!q) { render(DATA); return; }
+  const ql = q.toLowerCase();
+  const nq = norm(q);
+  const rows = DATA.filter(r =>
+    r.en.toLowerCase().includes(ql) ||
+    r.he.includes(q) ||
+    norm(r.he).includes(nq) ||
+    r.s.toLowerCase().includes(ql) ||
+    r.note.toLowerCase().includes(ql)
+  );
+  render(rows);
+}
+
+document.getElementById('q').addEventListener('input', apply);
+render(DATA);
+</script>
+
+</body>
+</html>

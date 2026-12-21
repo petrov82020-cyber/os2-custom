@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Английско-арамейский словарь — часть 1 (A–B)</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 1000px;
+         margin: 2em auto; padding: 0 1.2em; line-height: 1.7;
+         color: #000; font-size: 18px; background: #fff; }
+  h1 { font-size: 1.5em; line-height: 1.45; }
+  .he { font-size: 1.8em; direction: rtl; unicode-bidi: isolate;
+        font-family: 'Times New Roman', 'David', 'FrankRuehl', serif;
+        white-space: nowrap; }
+  .nav { display: flex; justify-content: space-between; gap: 1em;
+         margin: 1.5em 0; padding: 0.7em 1em;
+         border: 2px solid #000; border-radius: 4px; }
+  .nav a { text-decoration: underline; color: #000; font-size: 1.05em; }
+  .nav a:hover { text-decoration: none; }
+  input[type="text"] { width: 100%; font-size: 1.1em; padding: 0.5em 0.8em;
+         border: 2px solid #000; border-radius: 4px; font-family: inherit; }
+  .vkbd { display: flex; flex-wrap: wrap; gap: 0.3em; margin: 0.6em 0 1em; }
+  .vkbd button { font-size: 1.3em; padding: 0.15em 0.5em; min-width: 1.8em;
+         border: 2px solid #000; border-radius: 4px; background: #fff;
+         cursor: pointer; font-family: 'Times New Roman', 'David', serif; }
+  .vkbd button:hover { background: #000; color: #fff; }
+  .vkbd button.clr { font-size: 0.9em; min-width: auto; padding: 0.3em 0.8em; }
+  table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+  th { text-align: left; padding: 0.5em; border-bottom: 2px solid #000;
+       font-weight: bold; }
+  td { padding: 0.5em; border-bottom: 1px solid #000; vertical-align: top; }
+  td.en { font-weight: bold; white-space: nowrap; }
+  td.s { white-space: nowrap; }
+  td.note { font-size: 0.9em; }
+  .count { font-size: 0.9em; margin: 0.3em 0; }
+  .info { font-size: 0.95em; margin: 0.8em 0; padding: 0.5em 0.8em;
+          border-left: 3px solid #000; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex087.html">← Предыдущая: Арамейско-английский, ч. 3 (צ–ת)</a>
+  <a href="lex089.html">Следующая: Английско-арамейский, ч. 2 (C–D) →</a>
+</nav>
+
+<h1>Английско-арамейский словарь библейского арамейского<br>Часть 1: A–B</h1>
+
+<p>Словарь охватывает лексику арамейских разделов Библии (Дан 2:4б–7:28; Езд 4:8–6:18, 7:12–26; Иер 10:11; Быт 31:47). Номера Стронга указаны обязательно. Поиск работает по английскому слову, по арамейскому с огласовками и без огласовок, по номеру Стронга. Виртуальная клавиатура — для ввода арамейских букв.</p>
+
+<div class="info">
+<strong>Организация словаря.</strong> Английские заголовки расположены по алфавиту. Если одному английскому слову соответствуют несколько арамейских лексем, они перечислены через «; », номера Стронга — в том же порядке. В примечании указывается спорное или уточняющее сведение (значение, отнесение к арамейскому языку, омонимия).
+</div>
+
+<p class="count" id="count"></p>
+
+<input type="text" id="q" placeholder="Поиск: английское слово, арамейское слово (с огласовкой или без), номер Стронга (H...)">
+
+<div class="vkbd" id="vkbd"></div>
+
+<table>
+<thead>
+<tr><th>English</th><th>Арамейский</th><th>Strong</th><th>Примечание</th></tr>
+</thead>
+<tbody id="tb"></tbody>
+</table>
+
+<nav class="nav">
+  <a href="index.html">Оглавление</a>
+  <a href="lex087.html">← Предыдущая: Арамейско-английский, ч. 3 (צ–ת)</a>
+  <a href="lex089.html">Следующая: Английско-арамейский, ч. 2 (C–D) →</a>
+</nav>
+
+<script>
+const RAW = `Abednego|עֲבֵד נְגוֹ|H5665|
+accusative marker|יָת|H3487|
+Achmetha|אַחְמְתָא|H307|
+add|יְסַף|H3254–H3255|
+advise|יְעַט|H3272–H3289|
+after|אַחַר|H311|
+again|תִּנְיָנוּת|H8579|the second time
+alarm|בְּהַל|H927|
+all|כֹּל|H3605–H3606|
+also|אַף|H637–H638|в арамейском только «также»; «гнев» (H638) не засвидетельствовано
+ancient|עַתִּיק|H6267–H6268|
+anger|אֲנַף|H600|
+another (f)|אָחֳרִי|H317|
+another (m)|אָחֳרָן|H321|H318 и H321 — параллельные номера
+answer|עֲנָה|H6032|
+Apharsachites|אֲפָרְסְכָיֵא|H671|
+Apharsites|אֲפָרְסָיֵא|H670|
+approach|קְרֵב|H7126–H7127|
+Archevites|אַרְכְּוָיֵא|H756|
+arise|קוּם|H6965–H6966|
+arm|אֶדְרַע; דְּרָע|H153; H1872|параллельные формы
+army|חַיִל|H2428|
+Artaxerxes|אַרְתַּחְשַׂשְׂתְּא|H783|
+Asnappar|אָסְנַפַּר|H620|
+aspect|רֵו|H7299|
+associate|כְּנָת|H3675|
+astrologer|אָשַׁף|H825–H826|
+at|לְוָת|H3890|
+Azariah|עֲזַרְיָה|H5838–H5839|
+back|גַּב|H1355|или «side»
+bad|בִּאישׁ|H873|
+bagpipe|סוּמְפֹּנְיָה|H5481|
+band|אֱסוּר|H613|
+bath (measure)|בַּת|H1325|
+be|הֲוָא|H1934|
+be able|יְכִל; כְּהַל|H3201–H3202; H3546|
+be angry|בְּנַס|H1149|
+be appalled|שְׁמַם|H8075|
+be complete|שְׁלֵם|H7999–H8000|
+be distressed|כְּרָא|H3735|
+be evil|בְּאֵשׁ|H887–H888|
+be fair|שְׁפַר|H8232|
+be good|טְאֵב; יְטַב|H2868; H3191|
+be harsh|חֲצַף|H2685|
+be hoary|שִׂיב|H7868|
+be in order|תְּקַן|H8626–H8627|
+be like|דְּמָה; שְׁוָה|H1819; H7737|
+be low|שְׁפֵל|H8213–H8214|
+be made|שְׁוָה|H7739|
+be perplexed|שְׁבַשׁ|H7672|
+be pleased|צְבָא|H6634|
+be presumptuous|זוּד|H2103|
+be rooted up|עֲקַר|H6132|
+be startled|תְּוַהּ|H8429|
+be wroth|קְצַף|H7108|
+bear (animal)|דֹּב|H1677–H1678|
+bear (verb)|סְבַל|H5445–H5446|
+beast|חֵיוָא|H2423|
+because|קֳבֵל|H6903|или «before»
+bed|מִשְׁכַּב|H4903|
+before|קֳדָם; נֶגֶד|H6925; H5048–H5049|
+begin|שְׁרָא|H8271|
+behold|אֲלוּ; אֲרוּ; הָא; הֵא|H431; H718; H1888|
+believe|אֲמַן|H539|
+Belshazzar|בֵּלְשַׁאצַּר|H1113|
+Belteshazzar|בֵּלְטְשַׁאצַּר|H1096|
+beneath|תְּחוֹת|H8460|
+between|בֵּין|H996|
+bind|כְּפַחת|H3729|
+bird|צִפַּר|H6833|
+bless|בְּרַךְ|H1288|
+body|גְּשֵׁם|H1653|
+bond|אֱסוּר|H613|
+bone|גְּרַם|H1634–H1635|
+book|סְפַר|H5609|
+bottom|אַרְעִי|H773|
+bough|עֲנַף|H6056–H6057|
+bread|לְחֵם|H3899–H3900|или «feast»
+breadth|פְּתָי|H6613|
+break|תְּבַר|H8406|
+break in pieces|דְּקַק|H1855|
+break in two|פְּרַס|H6536–H6537|
+breast|חֲדִי|H2306|
+brightness|זִיו; נָגְהָא|H2122; H5051–H5053|
+bring|יְבַל|H2986–H2987|
+build|בְּנָא|H1124|
+building|בִּנְיָן|H1147|
+bullock|תּוֹר|H8450|
+burn|דְּלַק; יְקַד|H1814; H3344–H3345|
+burning|יְקֵדָה|H3346|
+buy|זְבַן; קְנָא|H2084; H7066|`;
+
+const DATA = RAW.trim().split('\n').map(l => {
+  const p = l.split('|');
+  return { en: p[0], he: p[1] || '', s: p[2] || '', note: p[3] || '' };
+});
+
+// Сортировка по английскому (учитывая регистр, но игнорируя скобки)
+DATA.sort((a, b) => {
+  const ka = a.en.replace(/\(.*\)/, '').trim().toLowerCase();
+  const kb = b.en.replace(/\(.*\)/, '').trim().toLowerCase();
+  if (ka !== kb) return ka < kb ? -1 : 1;
+  return a.en.localeCompare(b.en);
+});
+
+function norm(s) {
+  return s.replace(/[\u0591-\u05C7]/g, '')
+          .replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ')
+          .replace(/ף/g, 'פ').replace(/ץ/g, 'צ');
+}
+
+const VK_LETTERS = ["א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל",
+                    "מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","ך","ם","ן","ף","ץ"];
+const vkbd = document.getElementById('vkbd');
+VK_LETTERS.forEach(ch => {
+  const b = document.createElement('button');
+  b.textContent = ch;
+  b.onclick = () => { const q = document.getElementById('q'); q.value += ch; q.focus(); apply(); };
+  vkbd.appendChild(b);
+});
+const clr = document.createElement('button');
+clr.textContent = '× Очистить';
+clr.className = 'clr';
+clr.onclick = () => { document.getElementById('q').value = ''; apply(); };
+vkbd.appendChild(clr);
+
+function render(rows) {
+  const tb = document.getElementById('tb');
+  tb.innerHTML = '';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="en">${r.en}</td>` +
+                   `<td><span class="he">${r.he}</span></td>` +
+                   `<td class="s">${r.s}</td>` +
+                   `<td class="note">${r.note || ''}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('count').textContent =
+    `Найдено: ${rows.length} из ${DATA.length} (часть 1: A–B). ` +
+    `Полный поиск по всем английским словам — см. части 1–…`;
+}
+
+function apply() {
+  const q = document.getElementById('q').value.trim();
+  if (!q) { render(DATA); return; }
+  const ql = q.toLowerCase();
+  const nq = norm(q);
+  const rows = DATA.filter(r =>
+    r.en.toLowerCase().includes(ql) ||
+    r.he.includes(q) ||
+    norm(r.he).includes(nq) ||
+    r.s.toLowerCase().includes(ql) ||
+    r.note.toLowerCase().includes(ql)
+  );
+  render(rows);
+}
+
+document.getElementById('q').addEventListener('input', apply);
+render(DATA);
+</script>
+
+</body>
+</html>
