@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Переводчик: русский → арамейский</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 1200px;
+         margin: 2em auto; padding: 0 1.2em; line-height: 1.7;
+         color: #000; font-size: 18px; background: #fff; }
+  h1 { font-size: 1.5em; line-height: 1.45; }
+  .he { font-size: 1.75em; direction: rtl; unicode-bidi: isolate;
+        font-family: 'Times New Roman', 'David', 'FrankRuehl', serif;
+        white-space: nowrap; }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.8em; margin: 1em 0; }
+  .btns button { font-size: 1.05em; padding: 0.5em 1.4em; border: 2px solid #000;
+         border-radius: 4px; background: #fff; cursor: pointer; font-family: inherit; }
+  .btns button:hover { background: #000; color: #fff; }
+  .cols { display: flex; gap: 1.2em; flex-wrap: wrap; }
+  .col { flex: 1 1 420px; min-width: 320px; }
+  .col h2 { font-size: 1.1em; margin: 0.4em 0; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 16em;
+         font-size: 1.15em; padding: 0.7em; line-height: 1.7;
+         border: 2px solid #000; border-radius: 4px; font-family: inherit; resize: vertical; }
+  #out { width: 100%; box-sizing: border-box; min-height: 16em;
+         font-size: 1.15em; line-height: 2.1; padding: 0.7em;
+         border: 2px solid #000; border-radius: 4px; white-space: pre-wrap;
+         overflow-wrap: anywhere; background: #fff; }
+  .status { font-size: 0.95em; margin: 0.8em 0; padding: 0.5em 0.8em;
+         border-left: 3px solid #000; }
+  .log { font-size: 0.9em; margin-top: 0.8em; }
+  .filebox { margin: 0.8em 0; }
+  .filebox label { border: 2px solid #000; border-radius: 4px; padding: 0.3em 0.8em;
+         cursor: pointer; font-size: 0.95em; display: inline-block; background: #fff; }
+  .filebox label:hover { background: #000; color: #fff; }
+  .filebox input { display: none; }
+</style>
+</head>
+<body>
+
+<h1>Переводчик: русский → арамейский</h1>
+
+<p>В левое окно вставляется русский текст. По нажатию кнопки «Перевести» в правом окне
+после каждого слова, найденного в словарях, появляется арамейское слово в скобках.
+Русский текст не изменяется: каждое слово, пробел и знак препинания сохраняются.
+Ивритские символы набираны крупно, огласовки хорошо различимы.</p>
+
+<div class="btns">
+  <button id="btnGo">Перевести</button>
+  <button id="btnCopy">Копировать</button>
+  <button id="btnClear">Очистить</button>
+</div>
+
+<div class="cols">
+  <div class="col">
+    <h2>Русский текст</h2>
+    <textarea id="src" spellcheck="false"></textarea>
+  </div>
+  <div class="col">
+    <h2>С арамейскими подсказками в скобках</h2>
+    <div id="out"></div>
+  </div>
+</div>
+
+<div class="status" id="status">Словарь загружается…</div>
+
+<div class="filebox">
+  <label>Выбрать файлы словаря… <input type="file" id="files" multiple accept=".html"></label>
+</div>
+
+<div class="log" id="log"></div>
+
+<script>
+'use strict';
+
+/* ============ ЗАГРУЗКА СЛОВАРЕЙ ============ */
+
+/* Все модули подгружаются из репозитория (та же папка, что и страница)
+   либо выбираются вручную кнопкой «Выбрать файлы словаря…».
+   Зашитых данных в теле страницы нет. */
+const DICT_FILES = ['lex094.html','lex095.html','lex096.html',
+                    'lex097.html','lex098.html','lex099.html','lex100.html'];
+
+const DICT = new Map();   // normRu(русский ключ) -> [{he, s, note}]
+
+function extractRaw(text) {
+  const m = text.match(/const\s+RAW\s*=\s*`([\s\S]*?)`\s*;/);
+  return m ? m[1] : null;
+}
+
+function parseRaw(text) {
+  const raw = extractRaw(text);
+  if (!raw) return [];
+  return raw.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const p = l.split('|');
+    return { ru: (p[0]||'').trim(),
+             he: (p[1]||'').trim(),
+             s:  (p[2]||'').trim(),
+             note: (p[3]||'').trim() };
+  }).filter(e => e.ru && e.he);
+}
+
+function normRu(s) {
+  return s.replace(/ё/g, 'е').replace(/Ё/g, 'Е').toLowerCase().trim();
+}
+
+function addEntries(entries) {
+  entries.forEach(e => {
+    const key = normRu(e.ru);
+    if (!key) return;
+    let arr = DICT.get(key);
+    if (!arr) { arr = []; DICT.set(key, arr); }
+    if (!arr.some(x => x.he === e.he)) arr.push(e);
+  });
+}
+
+function setStatus(okFiles, failFiles, manual) {
+  const el = document.getElementById('status');
+  let msg = 'Загружено модулей словаря: ' + okFiles +
+            '. Статей в индексе: ' + DICT.size + '.';
+  if (failFiles && !okFiles) {
+    msg += ' Автоматическая загрузка из репозитория недоступна ' +
+           '(страница открыта с диска или файлы ещё не выложены) — ' +
+           'нажмите «Выбрать файлы словаря…» и укажите lex*.html.';
+  } else if (failFiles) {
+    msg += ' Не найдены: ' + failFiles + ' файл(ов) — при наличии их можно добавить вручную.';
+  }
+  if (manual) msg += ' Выбранные файлы добавлены к индексу.';
+  el.textContent = msg;
+}
+
+async function autoLoad() {
+  let ok = 0, fail = 0;
+  for (const f of DICT_FILES) {
+    try {
+      const r = await fetch(f, { cache: 'no-cache' });
+      if (!r.ok) throw new Error();
+      const entries = parseRaw(await r.text());
+      if (entries.length) { addEntries(entries); ok++; } else fail++;
+    } catch (e) { fail++; }
+  }
+  setStatus(ok, fail, false);
+}
+
+document.getElementById('files').addEventListener('change', function() {
+  const files = Array.from(this.files || []);
+  let pending = files.length, ok = 0, fail = 0;
+  if (!pending) return;
+  files.forEach(f => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const entries = parseRaw(fr.result);
+      if (entries.length) { addEntries(entries); ok++; } else fail++;
+      if (--pending === 0) setStatus(ok, fail, true);
+    };
+    fr.onerror = () => { fail++; if (--pending === 0) setStatus(ok, fail, true); };
+    fr.readAsText(f, 'utf-8');
+  });
+  this.value = '';
+});
+
+/* ============ ПЕРЕВОД ============ */
+
+const TOKEN_RE = /[А-Яа-яЁёA-Za-z]+(?:['’\-][А-Яа-яЁёA-Za-z]+)*|\s+|[^\sА-Яа-яЁёA-Za-z]+/g;
+
+function tokenize(str) {
+  const tokens = [];
+  let m;
+  TOKEN_RE.lastIndex = 0;
+  while ((m = TOKEN_RE.exec(str)) !== null) {
+    tokens.push({ t: m[0], w: /[А-Яа-яЁёA-Za-z]/.test(m[0]) });
+  }
+  return tokens;
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function paren(he) {
+  return ' (<span class="he">' + esc(he) + '</span>)';
+}
+
+function translate(src) {
+  const tokens = tokenize(src);
+  const out = [];
+  const unknown = [];
+  let i = 0;
+
+  while (i < tokens.length) {
+    const tk = tokens[i];
+
+    if (!tk.w) { out.push(esc(tk.t)); i++; continue; }
+
+    /* индексы до трёх подряд идущих слов, разделённых только пробелами */
+    const idx = [i];
+    let j = i;
+    while (idx.length < 3) {
+      const a = tokens[j + 1], b = tokens[j + 2];
+      if (a && a.t === ' ' && b && b.w) { j += 2; idx.push(j); }
+      else break;
+    }
+
+    let matched = false;
+
+    for (let k = idx.length; k >= 1 && !matched; k--) {
+      if (k > 1) {
+        const key = idx.slice(0, k).map(x => normRu(tokens[x].t)).join(' ');
+        const hit = DICT.get(key);
+        if (hit) {
+          for (let q = i; q <= idx[k - 1]; q++) {
+            out.push(esc(tokens[q].t));
+            if (q === idx[k - 1]) out.push(paren(hit[0].he));
+          }
+          i = idx[k - 1] + 1;
+          matched = true;
+        }
+      } else {
+        const hit = DICT.get(normRu(tk.t));
+        if (hit) {
+          out.push(esc(tk.t));
+          out.push(paren(hit[0].he));
+          i++;
+          matched = true;
+        }
+      }
+    }
+
+    if (matched) continue;
+
+    out.push(esc(tk.t));
+    unknown.push(tk.t);
+    i++;
+  }
+
+  return { html: out.join(''), unknown: unknown };
+}
+
+function run() {
+  const src = document.getElementById('src').value;
+  const res = translate(src);
+  document.getElementById('out').innerHTML = res.html;
+  const uniq = Array.from(new Set(res.unknown)).sort((a, b) => a.localeCompare(b, 'ru'));
+  const log = document.getElementById('log');
+  if (uniq.length) {
+    log.textContent = 'Не найдено в словаре (' + uniq.length + '): ' + uniq.join(', ');
+  } else {
+    log.textContent = 'Все слова найдены в словаре.';
+  }
+}
+
+document.getElementById('btnGo').onclick = run;
+document.getElementById('btnClear').onclick = () => {
+  document.getElementById('src').value = '';
+  document.getElementById('out').innerHTML = '';
+  document.getElementById('log').textContent = '';
+};
+document.getElementById('btnCopy').onclick = () => {
+  const text = document.getElementById('out').innerText;
+  const fallback = () => {
+    const range = document.createRange();
+    range.selectNodeContents(document.getElementById('out'));
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    const done = document.execCommand('copy');
+    sel.removeAllRanges();
+    alert(done ? 'Скопировано.' : 'Не удалось скопировать — выделите текст правого окна вручную.');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => alert('Скопировано.'),
+      fallback
+    );
+  } else fallback();
+};
+
+autoLoad();
+</script>
+
+</body>
+</html>
